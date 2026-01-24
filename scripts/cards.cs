@@ -9,7 +9,6 @@ using System.Runtime.CompilerServices;
 
 public partial class Card : Control
 {
-
 	public int id;
 	public float attack, defense; 
 	public float time_to_heal, defense_time = 2.0f;
@@ -28,7 +27,6 @@ public partial class Card : Control
     {
     
     }
-)
 
 	public void update_card(int card_id)
 	{

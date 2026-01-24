@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.ComponentModel.DataAnnotations;
 
-public class Enemy_Controls
+public partial class Enemy_Controls
 {
     [Export] public Card current_card;
 	[Export] public Health health;
