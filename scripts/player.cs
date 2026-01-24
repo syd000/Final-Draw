@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 using Godot;
 using System; 
 using System.ComponentModel;
@@ -29,3 +30,5 @@ public partial class Player : Control
 		// call heal and damage from health class
 	}
 }
+=======
+>>>>>>> 86623c01cf6ecccf8e39e3f3d8943c6ef0c31dd0
