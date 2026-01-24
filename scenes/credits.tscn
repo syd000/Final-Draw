@@ -23,10 +23,11 @@ texture = ExtResource("2_2fbfq")
 
 [node name="Back" type="Button" parent="."]
 layout_mode = 0
-offset_left = 38.0
-offset_top = 367.0
-offset_right = 102.0
-offset_bottom = 398.0
+offset_left = 240.0
+offset_top = 369.0
+offset_right = 304.0
+offset_bottom = 400.0
+scale = Vector2(2.5049398, 2.5049398)
 theme_override_fonts/font = ExtResource("2_0ctdu")
 text = "BACK"
 
