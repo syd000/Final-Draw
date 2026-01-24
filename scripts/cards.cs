@@ -8,8 +8,7 @@ using System.Runtime.CompilerServices;
 // YAA
 
 public partial class Card : Control
-
-public partial class Card{
+{
 
 	public int id;
 	public float attack, defense; 
