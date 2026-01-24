@@ -28,7 +28,6 @@ public partial class Card : Control
     {
     
     }
-)
 
 	public void update_card(int card_id)
 	{
