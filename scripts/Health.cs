@@ -7,7 +7,7 @@ public partial class Health : Node
 	[Export] public float maxHealth = 5.0f;
 	public float currentHealth{get;private set;}
 	[Signal]
-	public delegate void HealthEventHandler(float current, float max);
+	public delegate void HealthChangedEventHandler(float current);
 	public override void _Ready()
 	{
 		currentHealth = maxHealth;
@@ -18,7 +18,8 @@ public partial class Health : Node
         {
             currentHealth -= damagePoints;
         }
-        EmitSignal(SignalName.Health, currentHealth, maxHealth);
+        EmitSignal(SignalName.HealthChanged, currentHealth);
+		GD.Print("Health signal emitted: ", currentHealth);
     }
     public void Heal(float healingPoints)
     {
@@ -26,7 +27,8 @@ public partial class Health : Node
         {
             currentHealth += healingPoints;
         }
-        EmitSignal(SignalName.Health, currentHealth, maxHealth);
+        EmitSignal(SignalName.HealthChanged, currentHealth);
+		GD.Print("Health signal emitted: ", currentHealth);
 
     }
 

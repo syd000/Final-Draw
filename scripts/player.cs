@@ -17,9 +17,6 @@ public partial class Player : Node2D
 		current_state = 0; 
 	}
 
-
-
-
 	// update current card with the next card if the current card is used
 	public void Update_Current_Card(Card next_card)
 	{
@@ -35,9 +32,9 @@ public partial class Player : Node2D
     {
 		if (defending)
 		{
-			target.Damage(points/2);
+			target.Damage(points);
 		}
-        target.Damage(points); //placeholder, replace with card types and values
+        target.Damage(points*2); //placeholder, replace with card types and values
     }
     public void defend()
     {

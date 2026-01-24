@@ -1,19 +1,19 @@
-[gd_scene load_steps=4 format=3 uid="uid://cg1d4f5vax6sp"]
+[gd_scene load_steps=3 format=3 uid="uid://cg1d4f5vax6sp"]
 
-[ext_resource type="Script" path="res://UI/healthbar/Health.cs" id="1_27fn8"]
 [ext_resource type="Texture2D" uid="uid://btepgtj2qihoe" path="res://UI/heart.png" id="1_fyqef"]
-[ext_resource type="Script" uid="uid://djknwdhjtyyio" path="res://UI/healthbar/Test.cs" id="3_nltto"]
+[ext_resource type="Script" uid="uid://2dxq8piqrdh2" path="res://UI/healthbar/HealthUI.cs" id="1_u3sqo"]
 
 [node name="CanvasLayer" type="CanvasLayer"]
 layer = 2
 
-[node name="healthbarPlayer" type="Control" parent="."]
+[node name="healthbarPlayer" type="Control" parent="." node_paths=PackedStringArray("segments")]
 layout_mode = 3
 anchors_preset = 0
 offset_top = 446.0
 offset_right = 272.0
 offset_bottom = 480.0
-script = ExtResource("1_27fn8")
+script = ExtResource("1_u3sqo")
+segments = []
 
 [node name="HBoxContainer" type="HBoxContainer" parent="healthbarPlayer"]
 layout_mode = 0
@@ -42,14 +42,15 @@ texture = ExtResource("1_fyqef")
 layout_mode = 2
 texture = ExtResource("1_fyqef")
 
-[node name="healthbarEnemy" type="Control" parent="."]
+[node name="healthbarEnemy" type="Control" parent="." node_paths=PackedStringArray("segments")]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 466.0
 offset_top = 2.0
 offset_right = 738.0
 offset_bottom = 36.0
-script = ExtResource("1_27fn8")
+script = ExtResource("1_u3sqo")
+segments = []
 
 [node name="HBoxContainer" type="HBoxContainer" parent="healthbarEnemy"]
 layout_mode = 0
@@ -77,43 +78,3 @@ texture = ExtResource("1_fyqef")
 [node name="TextureRect5" type="TextureRect" parent="healthbarEnemy/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_fyqef")
-
-[node name="test" type="Control" parent="."]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("3_nltto")
-
-[node name="TextureButton" type="TextureButton" parent="test"]
-modulate = Color(1, 0, 0, 1)
-layout_mode = 0
-offset_left = 15.0
-offset_top = 308.0
-offset_right = 55.0
-offset_bottom = 348.0
-
-[node name="Label" type="Label" parent="test/TextureButton"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "hurt"
-
-[node name="TextureButton2" type="TextureButton" parent="test"]
-modulate = Color(0, 1, 0, 1)
-layout_mode = 0
-offset_left = 89.0
-offset_top = 304.0
-offset_right = 129.0
-offset_bottom = 344.0
-
-[node name="Label" type="Label" parent="test/TextureButton2"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "heal
-"
-
-[connection signal="pressed" from="test/TextureButton" to="test" method="hurtPressed"]
-[connection signal="pressed" from="test/TextureButton2" to="test" method="healPressed"]
