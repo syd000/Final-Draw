@@ -4,7 +4,7 @@ using System.ComponentModel;
 
 // Cards Class
 
-public partial class Card{
+/*public partial class Card{
 
 	public int id;
 	public float attack, defense; 
@@ -61,4 +61,4 @@ enum Card_Type
 	ATK = 1, 
 	DEF = 2, 
 	HEAL = 3
-};
+};*/

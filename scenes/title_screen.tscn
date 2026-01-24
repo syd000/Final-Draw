@@ -1,0 +1,56 @@
+[gd_scene load_steps=4 format=3 uid="uid://gifypbo6mkbe"]
+
+[ext_resource type="Script" uid="uid://dum2kvt5tx2fs" path="res://scripts/TitleScreen.cs" id="1_sa3yf"]
+[ext_resource type="FontFile" uid="uid://4b2rnigrme7v" path="res://assets/fonts/PixelOperator8.ttf" id="2_s4lrb"]
+[ext_resource type="Texture2D" uid="uid://hc8s54js51bt" path="res://assets/sprites/title_sprite.png" id="3_s4lrb"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_sa3yf")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_top = 5.0
+offset_right = 128.0
+offset_bottom = 133.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+offset_left = 229.0
+offset_top = 250.0
+offset_right = 455.0
+offset_bottom = 402.0
+theme_override_constants/separation = 13
+
+[node name="Start" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s4lrb")
+text = "Start"
+
+[node name="Controls" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s4lrb")
+text = "Controls"
+
+[node name="Credits" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s4lrb")
+text = "Credits"
+
+[node name="Exit" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_s4lrb")
+text = "Exit"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(320, 153)
+scale = Vector2(0.16870986, 0.16870986)
+texture = ExtResource("3_s4lrb")
+
+[connection signal="pressed" from="VBoxContainer/Start" to="." method="OnStartPressed"]
+[connection signal="pressed" from="VBoxContainer/Controls" to="." method="OnControlsPressed"]
+[connection signal="pressed" from="VBoxContainer/Credits" to="." method="OnCreditsPressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="OnQuitPressed"]

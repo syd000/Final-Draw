@@ -1,3 +1,11 @@
+res://scenes/title_screen.tscn
 res://scripts/cards.cs
-res://scenes/player.tscn
-res://scenes/card.tscn
+res://scenes/TitleScreen.cs
+res://scripts/player.cs
+res://UI/healthbar/Health.cs
+res://UI/healthbar/Test.cs
+res://scripts/TitleScreen.cs
+res://scenes/credits.tscn
+res://scripts/credits.cs
+res://scenes/controls.tscn
+res://scenes/credit.cs

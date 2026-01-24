@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d10mho3u8xvf4"
-path="res://.godot/imported/health_card_sprite.png-6ca7608aa72d80e7614c2c35827ae28b.ctex"
+uid="uid://c85b5g8foduvu"
+path="res://.godot/imported/defense_card_sprite.png-813f782c6639d7426027c69729e232eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/big_cards/health_card_sprite.png"
-dest_files=["res://.godot/imported/health_card_sprite.png-6ca7608aa72d80e7614c2c35827ae28b.ctex"]
+source_file="res://assets/sprites/big_cards/defense_card_sprite.png"
+dest_files=["res://.godot/imported/defense_card_sprite.png-813f782c6639d7426027c69729e232eb.ctex"]
 
 [params]
 
