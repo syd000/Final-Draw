@@ -14,8 +14,14 @@ public partial class Player : Control
 	public override void _Ready()
 	{
 		// health = 8;
-		current_state = 1; 
+		current_state = 0; 
 	}
+
+    public override void _Process(double delta)
+    {
+    
+    }
+
 
 	// update current card with the next card if the current card is used
 	public void Update_Current_Card(Card next_card)
