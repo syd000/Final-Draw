@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://gifypbo6mkbe"]
+[gd_scene load_steps=6 format=3 uid="uid://gifypbo6mkbe"]
 
 [ext_resource type="Script" uid="uid://dum2kvt5tx2fs" path="res://scripts/TitleScreen.cs" id="1_sa3yf"]
+[ext_resource type="AudioStream" uid="uid://8ste8b4v67je" path="res://assets/audio/background_track.mp3" id="2_dc4i4"]
 [ext_resource type="Texture2D" uid="uid://brb3wootywlgs" path="res://assets/sprites/background.png" id="2_mgrm8"]
 [ext_resource type="FontFile" uid="uid://4b2rnigrme7v" path="res://assets/fonts/PixelOperator8.ttf" id="2_s4lrb"]
 [ext_resource type="Texture2D" uid="uid://boehqamiecs1b" path="res://assets/sprites/title_sprite.png" id="3_s4lrb"]
@@ -11,6 +12,11 @@ anchors_preset = 0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_sa3yf")
+
+[node name="BackgroundMusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_dc4i4")
+autoplay = true
+parameters/looping = true
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 0
