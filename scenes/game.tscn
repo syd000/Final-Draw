@@ -1,10 +1,12 @@
-[gd_scene load_steps=6 format=3 uid="uid://d2daosnr1wkl4"]
+[gd_scene load_steps=8 format=3 uid="uid://d2daosnr1wkl4"]
 
 [ext_resource type="Texture2D" uid="uid://brb3wootywlgs" path="res://assets/sprites/background.png" id="1_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://dovrcqcghh1qw" path="res://assets/sprites/tablecrop.png" id="2_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://dq1akt5oaw1fj" path="res://assets/sprites/enemy_sprite.png" id="2_p57ef"]
 [ext_resource type="PackedScene" uid="uid://dqc84rsctirno" path="res://scenes/player.tscn" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://bafycdqsgkdxk" path="res://UI/ui_healthbar.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://btcy7xlse6mra" path="res://scenes/card.tscn" id="5_p57ef"]
+[ext_resource type="PackedScene" uid="uid://cxsala4xpsv37" path="res://scenes/menu.tscn" id="7_u5sy4"]
 
 [node name="Game" type="Node2D"]
 
@@ -12,6 +14,10 @@
 position = Vector2(367, 245)
 scale = Vector2(1.2005037, 1.2005037)
 texture = ExtResource("1_yqjtg")
+
+[node name="EnemySprite" type="Sprite2D" parent="."]
+position = Vector2(323, 146)
+texture = ExtResource("2_p57ef")
 
 [node name="Tablecrop" type="Sprite2D" parent="."]
 position = Vector2(319, 357)
@@ -28,3 +34,5 @@ scale = Vector2(1.3131256, 1.3131256)
 position = Vector2(331, 383)
 
 [node name="ui_healthbar" parent="." instance=ExtResource("5_iywne")]
+
+[node name="Menu" parent="." instance=ExtResource("7_u5sy4")]

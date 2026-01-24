@@ -3,10 +3,10 @@ using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-public partial class Player : Control
+public partial class Player : Node2D
 {
-	[Export] public Card current_card;
-	[Export] public Card next_card;
+	[Export] public Cards current_card;
+	[Export] public Cards next_card;
 	[Export] public Health health;
 	public int current_state; 
 
@@ -17,14 +17,14 @@ public partial class Player : Control
 		current_state = 0; 
 	}
 
-    public override void _Process(double delta)
-    {
-    
-    }
+	public override void _Process(double delta)
+	{
+	
+	}
 
 
 	// update current card with the next card if the current card is used
-	public void Update_Current_Card(Card next_card)
+	public void Update_Current_Card(Cards next_card)
 	{
 		current_card = next_card; 
 	}
