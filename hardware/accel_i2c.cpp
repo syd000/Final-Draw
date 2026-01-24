@@ -1,4 +1,4 @@
-#include "12c.h"
+#include "accel_12c.h"
 
 const int ACCEL_ADDR = 0x18;
 const uint8_t CTRL_REG_1 = 0x20;

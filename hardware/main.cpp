@@ -1,4 +1,4 @@
-#include "i2c.h"
+#include "accel_i2c.h"
 
 int main(void){
 
