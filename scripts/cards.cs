@@ -7,12 +7,7 @@ using System.Runtime.CompilerServices;
 // Cards Class
 // YAA
 
-<<<<<<< HEAD
-public partial class Card : Control
-{
-=======
-/*public partial class Card{
->>>>>>> 86623c01cf6ecccf8e39e3f3d8943c6ef0c31dd0
+public partial class Card : Control{
 
 	public int id;
 	public float attack, defense; 
@@ -68,4 +63,4 @@ enum Card_Type
 	ATK = 1, 
 	DEF = 2, 
 	HEAL = 3
-};*/
+};
