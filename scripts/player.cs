@@ -2,7 +2,7 @@ using Godot;
 using System; 
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-
+//need to connect health to player
 public partial class Player : Control
 {
 	[Export] public Card current_card;

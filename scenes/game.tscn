@@ -1,4 +1,6 @@
-[gd_scene format=3 uid="uid://d2daosnr1wkl4"]
+[gd_scene load_steps=2 format=3 uid="uid://d2daosnr1wkl4"]
+
+[ext_resource type="PackedScene" uid="uid://dqc84rsctirno" path="res://scenes/player.tscn" id="1_uwrxv"]
 
 [node name="Game" type="Control"]
 layout_mode = 3
@@ -7,3 +9,5 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="player" parent="." instance=ExtResource("1_uwrxv")]
