@@ -1,10 +1,12 @@
 using Godot;
 using System; 
 using cards;
+using Health;
+using System.ComponentModel;
 
 public partial class Player
 {
-	public Card current_card;
+	[Export] public Card current_card;
 	public float health;
 	public int current_state; 
 
@@ -16,7 +18,7 @@ public partial class Player
 
 	// update the current health of the player if hit
 	public void Update_Health()
-	{
-		pass;
+	{	
+		// call heal and damage from health class
 	}
 }
