@@ -1,7 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://d2daosnr1wkl4"]
+[gd_scene load_steps=6 format=3 uid="uid://d2daosnr1wkl4"]
 
 [ext_resource type="Texture2D" uid="uid://brb3wootywlgs" path="res://assets/sprites/background.png" id="1_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://dovrcqcghh1qw" path="res://assets/sprites/tablecrop.png" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dqc84rsctirno" path="res://scenes/player.tscn" id="4_iywne"]
+[ext_resource type="PackedScene" uid="uid://bafycdqsgkdxk" path="res://UI/ui_healthbar.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://btcy7xlse6mra" path="res://scenes/card.tscn" id="5_p57ef"]
 
 [node name="Game" type="Node2D"]
 
@@ -14,3 +17,14 @@ texture = ExtResource("1_yqjtg")
 position = Vector2(319, 357)
 scale = Vector2(0.35912037, 0.35912037)
 texture = ExtResource("2_lnu2h")
+
+[node name="player" parent="." instance=ExtResource("4_iywne")]
+
+[node name="card" parent="." instance=ExtResource("5_p57ef")]
+position = Vector2(553, 366)
+scale = Vector2(1.3131256, 1.3131256)
+
+[node name="card_deck" parent="." instance=ExtResource("5_p57ef")]
+position = Vector2(331, 383)
+
+[node name="ui_healthbar" parent="." instance=ExtResource("5_iywne")]

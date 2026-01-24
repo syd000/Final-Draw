@@ -1,8 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://dap7viqpgilaa"]
+[gd_scene load_steps=4 format=3 uid="uid://bafycdqsgkdxk"]
 
-[ext_resource type="Script" uid="uid://co4oevs8nheeg" path="res://UI/healthbar/Health.cs" id="1_27fn8"]
-[ext_resource type="Texture2D" uid="uid://btepgtj2qihoe" path="res://UI/heart.png" id="1_fyqef"]
-[ext_resource type="Script" uid="uid://djknwdhjtyyio" path="res://UI/healthbar/Test.cs" id="3_nltto"]
+[ext_resource type="Texture2D" uid="uid://btepgtj2qihoe" path="res://UI/heart.png" id="1_2fwl4"]
+[ext_resource type="Script" uid="uid://co4oevs8nheeg" path="res://UI/healthbar/Health.cs" id="1_e6gg6"]
+[ext_resource type="Script" uid="uid://djknwdhjtyyio" path="res://UI/healthbar/Test.cs" id="3_hat8c"]
 
 [node name="CanvasLayer" type="CanvasLayer"]
 layer = 2
@@ -13,7 +13,7 @@ anchors_preset = 0
 offset_top = 446.0
 offset_right = 272.0
 offset_bottom = 480.0
-script = ExtResource("1_27fn8")
+script = ExtResource("1_e6gg6")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="healthbar"]
 layout_mode = 0
@@ -24,30 +24,30 @@ scale = Vector2(0.05, 0.05)
 
 [node name="TextureRect1" type="TextureRect" parent="healthbar/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("1_fyqef")
+texture = ExtResource("1_2fwl4")
 
 [node name="TextureRect2" type="TextureRect" parent="healthbar/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("1_fyqef")
+texture = ExtResource("1_2fwl4")
 
 [node name="TextureRect3" type="TextureRect" parent="healthbar/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("1_fyqef")
+texture = ExtResource("1_2fwl4")
 
 [node name="TextureRect4" type="TextureRect" parent="healthbar/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("1_fyqef")
+texture = ExtResource("1_2fwl4")
 
 [node name="TextureRect5" type="TextureRect" parent="healthbar/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("1_fyqef")
+texture = ExtResource("1_2fwl4")
 
 [node name="test" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("3_nltto")
+script = ExtResource("3_hat8c")
 
 [node name="TextureButton" type="TextureButton" parent="test"]
 modulate = Color(1, 0, 0, 1)
