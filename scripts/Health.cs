@@ -4,15 +4,15 @@ using System;
 public partial class Health : Node
 {
 	// Called when the node enters the scene tree for the first time.
-	[Export] public int maxHealth = 5;
-	public int currentHealth{get;private set;}
+	[Export] public float maxHealth = 5.0f;
+	public float currentHealth{get;private set;}
 	[Signal]
-	public delegate void HealthEventHandler(int current, int max);
+	public delegate void HealthEventHandler(float current, float max);
 	public override void _Ready()
 	{
 		currentHealth = maxHealth;
 	}
-	public void Damage(int damagePoints)
+	public void Damage(float damagePoints)
     {
         if (currentHealth > 0)
         {
@@ -20,7 +20,7 @@ public partial class Health : Node
         }
         EmitSignal(SignalName.Health, currentHealth, maxHealth);
     }
-    public void Heal(int healingPoints)
+    public void Heal(float healingPoints)
     {
         if (currentHealth < maxHealth)
         {
