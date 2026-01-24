@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://7raqq6j5lhg2"]
 
-[ext_resource type="Texture2D" uid="uid://cv6mwylnrh8is" path="res://assets/sprites/icon.svg" id="1_5tddo"]
 [ext_resource type="Script" uid="uid://bkay2tl3pcle6" path="res://scripts/credits.cs" id="1_cywyo"]
 [ext_resource type="FontFile" uid="uid://4b2rnigrme7v" path="res://assets/fonts/PixelOperator8.ttf" id="2_cywyo"]
+[ext_resource type="Texture2D" uid="uid://brb3wootywlgs" path="res://assets/sprites/background.png" id="2_ihl6s"]
 
 [node name="Controls" type="Control"]
 layout_mode = 3
@@ -13,13 +13,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cywyo")
 
-[node name="TextureRect" type="TextureRect" parent="."]
-visible = false
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 0
 offset_top = 5.0
 offset_right = 128.0
 offset_bottom = 133.0
-texture = ExtResource("1_5tddo")
+scale = Vector2(1.156081, 1.156081)
+texture = ExtResource("2_ihl6s")
 
 [node name="Back" type="Button" parent="."]
 layout_mode = 0

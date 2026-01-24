@@ -9,7 +9,6 @@ using System.Runtime.CompilerServices;
 
 public partial class Card : Control
 {
-
 	public int id;
 	public float attack, defense; 
 	public float time_to_heal, defense_time = 2.0f;
@@ -24,11 +23,10 @@ public partial class Card : Control
 		time_to_heal = 1.0f;
 	}
 
-    public override void _Process(double delta)
-    {
-    
-    }
-)
+	public override void _Process(double delta)
+	{
+	
+	}
 
 	public void update_card(int card_id)
 	{

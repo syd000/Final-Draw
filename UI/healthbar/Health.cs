@@ -4,7 +4,7 @@ using System;
 public partial class Health : Control
 {
     public TextureRect[] segments;
-    int health, maxHealth;
+    public int health, maxHealth;
 
     public override void _Ready()
     {
