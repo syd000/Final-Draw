@@ -1,54 +1,61 @@
 using Godot;
+using Microsoft.VisualBasic;
 using System;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 // Cards Class
+// YAA
 
-public partial class Card{
+<<<<<<< HEAD
+public partial class Card : Control
+{
+=======
+/*public partial class Card{
+>>>>>>> 86623c01cf6ecccf8e39e3f3d8943c6ef0c31dd0
 
 	public int id;
 	public float attack, defense; 
-	public float time_to_heal, defense_time = 2.0;
+	public float time_to_heal, defense_time = 2.0f;
 
 	public bool card_used = false; 
 
-
-	public Card(int card_id, float card_attack, float card_defense, float card_heal_time)
+	public override void _Ready()
 	{
-		id = card_id;
-		attack = card_attack;
-		defense = card_defense;
-		time_to_heal = card_heal_time;
+		id = 1;
+		attack = 1.0f;
+		defense = 1.0f;
+		time_to_heal = 1.0f;
 	}
 
-	public update_card(int card_id)
+	public void update_card(int card_id)
 	{
 		id = card_id;
 	
 		if (card_id == 1)
 		{
-			attack = 2.0; 
-			defense = 1.0; // multiply by damage to be taken 
-			time_to_heal = 3.0;
+			attack = 2.0f; 
+			defense = 1.0f; // multiply by damage to be taken 
+			time_to_heal = 3.0f;
 		}
 		else if(card_id == 2)
 		{
-			attack = 1.0; 
-			defense = 0.0; // multiply by damage to be taken
-			time_to_heal = 4.0;
+			attack = 1.0f; 
+			defense = 0.0f; // multiply by damage to be taken
+			time_to_heal = 4.0f;
 		}
 		else if(card_id == 3)
 		{
-			attack = 0.5; 
-			defense = 0.5; 
-			time_to_heal = 2.0;
+			attack = 0.5f; 
+			defense = 0.5f; 
+			time_to_heal = 2.0f;
 		}
 		else
 		{
 			// normal card
-			attack = 1.0; 
-			defense = 1.0;
-			time_to_heal = 3.0;
+			attack = 1.0f; 
+			defense = 1.0f;
+			time_to_heal = 3.0f;
 		}
 	}
 }
@@ -61,4 +68,4 @@ enum Card_Type
 	ATK = 1, 
 	DEF = 2, 
 	HEAL = 3
-};
+};*/

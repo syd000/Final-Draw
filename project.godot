@@ -11,7 +11,11 @@ config_version=5
 [application]
 
 config/name="swamphacks"
+<<<<<<< HEAD
 run/main_scene="uid://dap7viqpgilaa"
+=======
+run/main_scene="uid://gifypbo6mkbe"
+>>>>>>> 86623c01cf6ecccf8e39e3f3d8943c6ef0c31dd0
 config/features=PackedStringArray("4.5", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -29,3 +33,10 @@ project/assembly_name="swamphacks"
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
 config_version=5
+<<<<<<< HEAD
+=======
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+>>>>>>> 86623c01cf6ecccf8e39e3f3d8943c6ef0c31dd0
