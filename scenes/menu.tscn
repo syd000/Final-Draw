@@ -1,0 +1,142 @@
+[gd_scene load_steps=3 format=3 uid="uid://cxsala4xpsv37"]
+
+[ext_resource type="Script" uid="uid://b4khlsgthnf3n" path="res://scripts/Menu.cs" id="1_vjb58"]
+[ext_resource type="FontFile" uid="uid://4b2rnigrme7v" path="res://assets/fonts/PixelOperator8.ttf" id="2_con2f"]
+
+[node name="Menu" type="CanvasLayer"]
+script = ExtResource("1_vjb58")
+
+[node name="PauseButton" type="Button" parent="."]
+offset_left = 13.000002
+offset_top = 12.000002
+offset_right = 21.000002
+offset_bottom = 20.000002
+scale = Vector2(2.0889528, 2.0889528)
+theme_override_fonts/font = ExtResource("2_con2f")
+text = "<3"
+
+[node name="pause_menu" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="menu_panel" type="VBoxContainer" parent="pause_menu"]
+layout_mode = 0
+offset_left = 195.0
+offset_top = 141.0
+offset_right = 421.0
+offset_bottom = 293.0
+theme_override_constants/separation = 13
+
+[node name="Resume" type="Button" parent="pause_menu/menu_panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_con2f")
+text = "Resume"
+
+[node name="Controls" type="Button" parent="pause_menu/menu_panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_con2f")
+text = "Controls"
+
+[node name="Credits" type="Button" parent="pause_menu/menu_panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_con2f")
+text = "Credits"
+
+[node name="Exit" type="Button" parent="pause_menu/menu_panel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_con2f")
+text = "Exit"
+
+[node name="CreditsBox" type="Panel" parent="pause_menu"]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 50.0
+offset_right = 102.80057
+offset_bottom = 87.60202
+scale = Vector2(9.695242, 7.8719172)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="pause_menu/CreditsBox"]
+layout_mode = 0
+offset_left = 3.5068743
+offset_top = 5.2083883
+offset_right = 55.18171
+offset_bottom = 26.423042
+theme_override_fonts/normal_font = ExtResource("2_con2f")
+theme_override_font_sizes/normal_font_size = 8
+text = "CREDITS"
+
+[node name="TextEdit" type="TextEdit" parent="pause_menu/CreditsBox"]
+layout_mode = 0
+offset_left = 0.92829037
+offset_top = 13.719657
+offset_right = 261.8106
+offset_bottom = 85.96342
+scale = Vector2(0.20914733, 0.31475466)
+theme_override_fonts/font = ExtResource("2_con2f")
+theme_override_font_sizes/font_size = 8
+text = "By: (Nick)Names: Sydney Aussie, Nico de Angelo, Sreeraaghav the Wise, Mobrian"
+wrap_mode = 1
+autowrap_mode = 2
+
+[node name="Back" type="Button" parent="pause_menu/CreditsBox"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(0.26793844, 0.26793844)
+theme_override_fonts/font = ExtResource("2_con2f")
+text = "<"
+
+[node name="ControlsBox" type="Panel" parent="pause_menu"]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 50.0
+offset_right = 102.80057
+offset_bottom = 87.60202
+scale = Vector2(9.695242, 7.8719172)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="pause_menu/ControlsBox"]
+layout_mode = 0
+offset_left = 3.5068743
+offset_top = 5.2083883
+offset_right = 87.6713
+offset_bottom = 26.423042
+scale = Vector2(0.5968178, 0.5968178)
+theme_override_fonts/normal_font = ExtResource("2_con2f")
+theme_override_font_sizes/normal_font_size = 8
+text = "CONTROLS"
+horizontal_alignment = 1
+
+[node name="TextEdit" type="TextEdit" parent="pause_menu/ControlsBox"]
+layout_mode = 0
+offset_left = 0.92829037
+offset_top = 13.719657
+offset_right = 261.8106
+offset_bottom = 85.96342
+scale = Vector2(0.20914733, 0.31475466)
+theme_override_fonts/font = ExtResource("2_con2f")
+theme_override_font_sizes/font_size = 8
+text = "Forward/Q – Attack Move
+Up/W – Defense Move
+Down/E – Health Move
+"
+wrap_mode = 1
+autowrap_mode = 2
+
+[node name="Back" type="Button" parent="pause_menu/ControlsBox"]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+scale = Vector2(0.26793844, 0.26793844)
+theme_override_fonts/font = ExtResource("2_con2f")
+text = "<"
+
+[connection signal="pressed" from="PauseButton" to="." method="OnPausePressed"]
+[connection signal="pressed" from="pause_menu/menu_panel/Resume" to="." method="OnResumePressed"]
+[connection signal="pressed" from="pause_menu/menu_panel/Controls" to="." method="OnControlsPressed"]
+[connection signal="pressed" from="pause_menu/menu_panel/Credits" to="." method="OnCreditsPressed"]
+[connection signal="pressed" from="pause_menu/menu_panel/Exit" to="." method="OnQuitPressed"]
+[connection signal="pressed" from="pause_menu/CreditsBox/Back" to="." method="OnBackPressed"]
+[connection signal="pressed" from="pause_menu/ControlsBox/Back" to="." method="OnBackPressed"]

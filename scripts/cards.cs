@@ -7,7 +7,7 @@ using System.Runtime.CompilerServices;
 // Cards Class
 // YAA
 
-public partial class Card : Control
+public partial class Cards : Node2D
 {
 	public int id;
 	public float attack, defense; 
