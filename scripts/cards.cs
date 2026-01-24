@@ -27,6 +27,7 @@ public partial class Cards : Node2D
 	{
 	
 	}
+	
 
 	public void update_card(int card_id)
 	{
