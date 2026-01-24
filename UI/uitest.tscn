@@ -1,13 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://dap7viqpgilaa"]
+[gd_scene load_steps=4 format=3 uid="uid://cg1d4f5vax6sp"]
 
-[ext_resource type="Script" uid="uid://co4oevs8nheeg" path="res://UI/healthbar/Health.cs" id="1_27fn8"]
+[ext_resource type="Script" path="res://UI/healthbar/Health.cs" id="1_27fn8"]
 [ext_resource type="Texture2D" uid="uid://btepgtj2qihoe" path="res://UI/heart.png" id="1_fyqef"]
 [ext_resource type="Script" uid="uid://djknwdhjtyyio" path="res://UI/healthbar/Test.cs" id="3_nltto"]
 
 [node name="CanvasLayer" type="CanvasLayer"]
 layer = 2
 
-[node name="healthbar" type="Control" parent="."]
+[node name="healthbarPlayer" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_top = 446.0
@@ -15,34 +15,71 @@ offset_right = 272.0
 offset_bottom = 480.0
 script = ExtResource("1_27fn8")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="healthbar"]
+[node name="HBoxContainer" type="HBoxContainer" parent="healthbarPlayer"]
 layout_mode = 0
 offset_top = -1.999998
 offset_right = 3466.0
 offset_bottom = 718.0
 scale = Vector2(0.05, 0.05)
 
-[node name="TextureRect1" type="TextureRect" parent="healthbar/HBoxContainer"]
+[node name="TextureRect1" type="TextureRect" parent="healthbarPlayer/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_fyqef")
 
-[node name="TextureRect2" type="TextureRect" parent="healthbar/HBoxContainer"]
+[node name="TextureRect2" type="TextureRect" parent="healthbarPlayer/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_fyqef")
 
-[node name="TextureRect3" type="TextureRect" parent="healthbar/HBoxContainer"]
+[node name="TextureRect3" type="TextureRect" parent="healthbarPlayer/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_fyqef")
 
-[node name="TextureRect4" type="TextureRect" parent="healthbar/HBoxContainer"]
+[node name="TextureRect4" type="TextureRect" parent="healthbarPlayer/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_fyqef")
 
-[node name="TextureRect5" type="TextureRect" parent="healthbar/HBoxContainer"]
+[node name="TextureRect5" type="TextureRect" parent="healthbarPlayer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="healthbarEnemy" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 466.0
+offset_top = 2.0
+offset_right = 738.0
+offset_bottom = 36.0
+script = ExtResource("1_27fn8")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="healthbarEnemy"]
+layout_mode = 0
+offset_top = -1.999998
+offset_right = 3466.0
+offset_bottom = 718.0
+scale = Vector2(0.05, 0.05)
+
+[node name="TextureRect1" type="TextureRect" parent="healthbarEnemy/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect2" type="TextureRect" parent="healthbarEnemy/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect3" type="TextureRect" parent="healthbarEnemy/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect4" type="TextureRect" parent="healthbarEnemy/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect5" type="TextureRect" parent="healthbarEnemy/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_fyqef")
 
 [node name="test" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

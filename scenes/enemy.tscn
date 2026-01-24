@@ -1,3 +1,10 @@
-[gd_scene format=3 uid="uid://by7je85nigyi1"]
+[gd_scene load_steps=3 format=3 uid="uid://by7je85nigyi1"]
+
+[ext_resource type="Script" uid="uid://tp2hia02wgpe" path="res://scripts/Health.cs" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://yjx5p8ay25ll" path="res://scripts/enemy.cs" id="1_md0e3"]
 
 [node name="enemy" type="Node2D"]
+script = ExtResource("1_md0e3")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("1_7p1mj")

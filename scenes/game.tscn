@@ -1,13 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://d2daosnr1wkl4"]
+[gd_scene load_steps=5 format=3 uid="uid://d2daosnr1wkl4"]
 
+[ext_resource type="Script" uid="uid://dt535olxqb147" path="res://scripts/Game.cs" id="1_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://dqc84rsctirno" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://by7je85nigyi1" path="res://scenes/enemy.tscn" id="2_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://cg1d4f5vax6sp" path="res://UI/uitest.tscn" id="3_lbhrr"]
 
-[node name="Game" type="Control"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Game" type="Node"]
+script = ExtResource("1_lbhrr")
 
 [node name="player" parent="." instance=ExtResource("1_uwrxv")]
+
+[node name="enemy" parent="." instance=ExtResource("2_lnu2h")]
+
+[node name="CanvasLayer" parent="." instance=ExtResource("3_lbhrr")]
