@@ -16,7 +16,7 @@ public partial class TitleScreen : Control
 	private void OnStartPressed()
 	{
 		GD.Print("Start pressed!");
-		GetTree().ChangeSceneToFile("res://scenes/card.tscn");
+		GetTree().ChangeSceneToFile("res://scenes/game.tscn");
 	}
 	private void OnControlsPressed()
 	{
