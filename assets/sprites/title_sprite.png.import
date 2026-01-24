@@ -2,25 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hc8s54js51bt"
-<<<<<<< HEAD:sprites/title_sprite.png.import
-path="res://.godot/imported/title_sprite.png-1d58a9c1a0fead7aabecff247785cdd2.ctex"
-=======
+uid="uid://boehqamiecs1b"
 path="res://.godot/imported/title_sprite.png-3e632f254e586dc18e146d13594c6fa7.ctex"
->>>>>>> 86623c01cf6ecccf8e39e3f3d8943c6ef0c31dd0:assets/sprites/title_sprite.png.import
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-<<<<<<< HEAD:sprites/title_sprite.png.import
-source_file="res://sprites/title_sprite.png"
-dest_files=["res://.godot/imported/title_sprite.png-1d58a9c1a0fead7aabecff247785cdd2.ctex"]
-=======
 source_file="res://assets/sprites/title_sprite.png"
 dest_files=["res://.godot/imported/title_sprite.png-3e632f254e586dc18e146d13594c6fa7.ctex"]
->>>>>>> 86623c01cf6ecccf8e39e3f3d8943c6ef0c31dd0:assets/sprites/title_sprite.png.import
 
 [params]
 

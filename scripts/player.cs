@@ -29,4 +29,3 @@ public partial class Player : Control
 		// call heal and damage from health class
 	}
 }
-
