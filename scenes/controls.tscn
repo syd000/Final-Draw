@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://7raqq6j5lhg2"]
 
-[ext_resource type="Texture2D" uid="uid://cv6mwylnrh8is" path="res://icon.svg" id="1_5tddo"]
+[ext_resource type="Texture2D" uid="uid://cv6mwylnrh8is" path="res://assets/sprites/icon.svg" id="1_5tddo"]
 [ext_resource type="Script" uid="uid://bkay2tl3pcle6" path="res://scripts/credits.cs" id="1_cywyo"]
 [ext_resource type="FontFile" uid="uid://4b2rnigrme7v" path="res://assets/fonts/PixelOperator8.ttf" id="2_cywyo"]
 
