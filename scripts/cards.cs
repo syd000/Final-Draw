@@ -1,58 +1,64 @@
-using System; 
+using Godot;
+using System;
+using System.ComponentModel;
 
 // Cards Class
-public abstract class Card{
-    public string name;
-    public Card_Type type;
 
-    public float attack, defense; 
-    public float time_to_heal, defense_time = 2.0;
+public partial class Card{
 
-    public Card(string card_name, Card_Type card_type)
-    {
-        name = card_name;
-        type = card_type; 
-    }
-}
+	public int id;
+	public float attack, defense; 
+	public float time_to_heal, defense_time = 2.0;
 
-public class Attack_Card : Card
-{
-    public Attack_Card()
-    {
-        attack = 2.0; 
-        defense = 0.0;
-        time_to_heal = 3.0; 
-    }
-}
+	public bool card_used = false; 
 
-public class Defense_Card : Card
-{
-    public Defense_Card()
-    {
-        attack = 2.0;
-        defense = 0.0;
-        time_to_heal = 4.0;
-    }
-}
 
-public class Health_Card : Card
-{
-    public Health_Card()
-    {
-        attack = 0.5; 
-        defense = 0.5; 
-        time_to_heal = 2.0;
-    }
+	public Card(int card_id, float card_attack, float card_defense, float card_heal_time)
+	{
+		id = card_id;
+		attack = card_attack;
+		defense = card_defense;
+		time_to_heal = card_heal_time;
+	}
+
+	public update_card(int card_id)
+	{
+		id = card_id;
+	
+		if (card_id == 1)
+		{
+			attack = 2.0; 
+			defense = 1.0; // multiply by damage to be taken 
+			time_to_heal = 3.0;
+		}
+		else if(card_id == 2)
+		{
+			attack = 1.0; 
+			defense = 0.0; // multiply by damage to be taken
+			time_to_heal = 4.0;
+		}
+		else if(card_id == 3)
+		{
+			attack = 0.5; 
+			defense = 0.5; 
+			time_to_heal = 2.0;
+		}
+		else
+		{
+			// normal card
+			attack = 1.0; 
+			defense = 1.0;
+			time_to_heal = 3.0;
+		}
+	}
 }
 
 
 // ENUM for Cards (use this to assign a card type = card_id)
 enum Card_Type
 {
-    ATK = 0, 
-    DEF = 1, 
-    HEAL = 2, 
-    NORM = 3
+	NORM = 0,
+	ATK = 1, 
+	DEF = 2, 
+	HEAL = 3
 };
-
-
