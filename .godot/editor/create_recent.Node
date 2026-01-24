@@ -1,8 +1,11 @@
+RichTextLabel
+ColorRect
 Node2D
+AudioStreamPlayer2D
+Sprite2D
 AnimationPlayer
 Button
 Control
 CanvasLayer
-Sprite2D
 TileMapLayer
 Node
