@@ -8,7 +8,7 @@ public partial class Card{
 
 	public int id;
 	public float attack, defense; 
-	public float time_to_heal, defense_time = 2.0;
+	public float time_to_heal, defense_time = 2.0f;
 
 	public bool card_used = false; 
 
@@ -21,34 +21,34 @@ public partial class Card{
 		time_to_heal = card_heal_time;
 	}
 
-	public update_card(int card_id)
+	public void update_card(int card_id)
 	{
 		id = card_id;
 	
 		if (card_id == 1)
 		{
-			attack = 2.0; 
-			defense = 1.0; // multiply by damage to be taken 
-			time_to_heal = 3.0;
+			attack = 2.0f; 
+			defense = 1.0f; // multiply by damage to be taken 
+			time_to_heal = 3.0f;
 		}
 		else if(card_id == 2)
 		{
-			attack = 1.0; 
-			defense = 0.0; // multiply by damage to be taken
-			time_to_heal = 4.0;
+			attack = 1.0f; 
+			defense = 0.0f; // multiply by damage to be taken
+			time_to_heal = 4.0f;
 		}
 		else if(card_id == 3)
 		{
-			attack = 0.5; 
-			defense = 0.5; 
-			time_to_heal = 2.0;
+			attack = 0.5f; 
+			defense = 0.5f; 
+			time_to_heal = 2.0f;
 		}
 		else
 		{
 			// normal card
-			attack = 1.0; 
-			defense = 1.0;
-			time_to_heal = 3.0;
+			attack = 1.0f; 
+			defense = 1.0f;
+			time_to_heal = 3.0f;
 		}
 	}
 }
