@@ -4,8 +4,17 @@ const int ACCEL_ADDR = 0x18;
 const uint8_t CTRL_REG_1 = 0x20;
 const uint8_t CTRL_REG_4 = 0x23;
 
+const uint8_t X_ACCEL = 0x28;
+const uint8_t Y_ACCEL = 0x2A;
+const uint8_t Z_ACCEL = 0x2C;
+
 bool i2c::init(void)
 {
+    //init accel
+    x = 0.0f;
+    y = 0.0f;
+    z = 0.0f;
+
     //init i2c
     i2c_init(i2c_default, 400 * 1000);
     gpio_set_function(PICO_DEFAULT_I2C_SDA_PIN, GPIO_FUNC_I2C);
@@ -42,5 +51,18 @@ uint16_t i2c::read_reg(uint8_t reg)
     i2c_read_blocking(i2c_default, ACCEL_ADDR, &data_hi, 1, false);
 
     return (uint16_t)((data_hi << 8) | data_lo);
+}
+
+void i2c::update(void)
+{
+    int16_t raw_x = read_reg(X_ACCEL);
+    int16_t raw_y = read_reg(Y_ACCEL);
+    int16_t raw_z = read_reg(Z_ACCEL);
+
+    float scale = 64/0.004f;
+
+    x = (float)(raw_x / scale);
+    y = (float)(raw_y / scale);
+    z = (float)(raw_z / scale);
 }
 

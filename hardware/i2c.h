@@ -5,7 +5,10 @@
 #include "hardware/i2c.h"
 
 class i2c {
+    float x, y, z;
+
     void init(void);
     void write_reg(uint8_t reg, uint8_t val);
-    uint8_t read_reg(uint8_t reg);
+    uint16_t read_reg(uint8_t reg);
+    void update(void);
 }
