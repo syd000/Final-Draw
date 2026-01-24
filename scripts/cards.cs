@@ -1,10 +1,13 @@
 using Godot;
+using Microsoft.VisualBasic;
 using System;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 // Cards Class
 
-public partial class Card{
+public partial class Card : Control
+{
 
 	public int id;
 	public float attack, defense; 
@@ -12,13 +15,12 @@ public partial class Card{
 
 	public bool card_used = false; 
 
-
-	public Card(int card_id, float card_attack, float card_defense, float card_heal_time)
+	public override void _Ready()
 	{
-		id = card_id;
-		attack = card_attack;
-		defense = card_defense;
-		time_to_heal = card_heal_time;
+		id = 1;
+		attack = 1.0f;
+		defense = 1.0f;
+		time_to_heal = 1.0f;
 	}
 
 	public void update_card(int card_id)

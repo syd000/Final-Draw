@@ -1,12 +1,21 @@
 using Godot;
 using System; 
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
-public partial class Player
+public partial class Player : Control
 {
 	[Export] public Card current_card;
-	public float health;
+	[Export] public Card next_card;
+	[Export] public Health health;
 	public int current_state; 
+
+	// player technically constructor 
+	public override void _Ready()
+	{
+		// health = 8;
+		current_state = 1; 
+	}
 
 	// update current card with the next card if the current card is used
 	public void Update_Current_Card(Card next_card)
