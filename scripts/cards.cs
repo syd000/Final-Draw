@@ -23,10 +23,10 @@ public partial class Card : Control
 		time_to_heal = 1.0f;
 	}
 
-    public override void _Process(double delta)
-    {
-    
-    }
+	public override void _Process(double delta)
+	{
+	
+	}
 
 	public void update_card(int card_id)
 	{

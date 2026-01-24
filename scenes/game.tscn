@@ -1,9 +1,16 @@
-[gd_scene format=3 uid="uid://d2daosnr1wkl4"]
+[gd_scene load_steps=3 format=3 uid="uid://d2daosnr1wkl4"]
 
-[node name="Game" type="Control"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[ext_resource type="Texture2D" uid="uid://brb3wootywlgs" path="res://assets/sprites/background.png" id="1_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://dovrcqcghh1qw" path="res://assets/sprites/tablecrop.png" id="2_lnu2h"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(367, 245)
+scale = Vector2(1.2005037, 1.2005037)
+texture = ExtResource("1_yqjtg")
+
+[node name="Tablecrop" type="Sprite2D" parent="."]
+position = Vector2(319, 357)
+scale = Vector2(0.35912037, 0.35912037)
+texture = ExtResource("2_lnu2h")
