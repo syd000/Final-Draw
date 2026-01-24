@@ -35,7 +35,7 @@ public partial class ImuUdpReceiver : Node
 
     private void Handle(string msg)
     {
-        // Expect KEY = 
+        // Expect KEY = X_Motion (Attack_Motion, Defense_Motion,...)
         // have to configure this based on the bounds that we want
     }
 
