@@ -52,7 +52,8 @@ public partial class Menu : CanvasLayer
 	private void OnQuitPressed()
 	{
 		GD.Print("Quit pressed!");
-		GetTree().Quit();
+		GetTree().ChangeSceneToFile("res://scenes/title_screen.tscn");
+		//GetTree().Quit();
 	}
 
 	private void OnBackPressed()

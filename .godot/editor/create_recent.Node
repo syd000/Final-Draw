@@ -1,7 +1,8 @@
+Node2D
+AnimationPlayer
 Button
 Control
 CanvasLayer
 Sprite2D
-Node2D
 TileMapLayer
 Node
