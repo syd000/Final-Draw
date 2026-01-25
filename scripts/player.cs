@@ -2,26 +2,19 @@ using Godot;
 using System; 
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-
 public partial class Player : Node2D
 {
 	[Export] public Cards current_card;
 	[Export] public Cards next_card;
 	[Export] public Health health;
 	public int current_state; 
+	private bool defending = false;
 
 	// player technically constructor 
 	public override void _Ready()
 	{
-		// health = 8;
 		current_state = 0; 
 	}
-
-	public override void _Process(double delta)
-	{
-	
-	}
-
 
 	// update current card with the next card if the current card is used
 	public void Update_Current_Card(Cards next_card)
@@ -34,4 +27,17 @@ public partial class Player : Node2D
 	{	
 		// call heal and damage from health class
 	}
+	public void attack(Health target, float points)
+    {
+
+        target.Damage(points); //placeholder, replace with card types and values
+    }
+    public void defend()
+    {
+        defending = true;
+    }
+    public void heal(Health target, float points)
+    {
+        target.Heal(points);
+    }
 }

@@ -1,82 +1,90 @@
-[gd_scene load_steps=4 format=3 uid="uid://bafycdqsgkdxk"]
+[gd_scene load_steps=3 format=3 uid="uid://cg1d4f5vax6sp"]
 
-[ext_resource type="Texture2D" uid="uid://btepgtj2qihoe" path="res://UI/heart.png" id="1_2fwl4"]
-[ext_resource type="Script" uid="uid://co4oevs8nheeg" path="res://UI/healthbar/Health.cs" id="1_e6gg6"]
-[ext_resource type="Script" uid="uid://djknwdhjtyyio" path="res://UI/healthbar/Test.cs" id="3_hat8c"]
+[ext_resource type="Texture2D" uid="uid://btepgtj2qihoe" path="res://UI/heart.png" id="1_fyqef"]
+[ext_resource type="Script" uid="uid://2dxq8piqrdh2" path="res://UI/healthbar/HealthUI.cs" id="1_u3sqo"]
 
 [node name="CanvasLayer" type="CanvasLayer"]
 layer = 2
 
-[node name="healthbar" type="Control" parent="."]
+[node name="PlayerUI" type="Control" parent="."]
 layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="healthbar" type="Control" parent="PlayerUI" node_paths=PackedStringArray("segments")]
 anchors_preset = 0
 offset_top = 446.0
 offset_right = 272.0
 offset_bottom = 480.0
-script = ExtResource("1_e6gg6")
+script = ExtResource("1_u3sqo")
+segments = []
 
-[node name="HBoxContainer" type="HBoxContainer" parent="healthbar"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerUI/healthbar"]
 layout_mode = 0
 offset_top = -1.999998
 offset_right = 3466.0
 offset_bottom = 718.0
 scale = Vector2(0.05, 0.05)
 
-[node name="TextureRect1" type="TextureRect" parent="healthbar/HBoxContainer"]
+[node name="TextureRect1" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_2fwl4")
 
-[node name="TextureRect2" type="TextureRect" parent="healthbar/HBoxContainer"]
+[node name="TextureRect2" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_2fwl4")
 
-[node name="TextureRect3" type="TextureRect" parent="healthbar/HBoxContainer"]
+[node name="TextureRect3" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_2fwl4")
 
-[node name="TextureRect4" type="TextureRect" parent="healthbar/HBoxContainer"]
+[node name="TextureRect4" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_2fwl4")
 
-[node name="TextureRect5" type="TextureRect" parent="healthbar/HBoxContainer"]
+[node name="TextureRect5" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_2fwl4")
 
-[node name="test" type="Control" parent="."]
+[node name="EnemyUI" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("3_hat8c")
 
-[node name="TextureButton" type="TextureButton" parent="test"]
-modulate = Color(1, 0, 0, 1)
+[node name="healthbar" type="Control" parent="EnemyUI" node_paths=PackedStringArray("segments")]
+anchors_preset = 0
+offset_left = 466.0
+offset_top = 2.0
+offset_right = 738.0
+offset_bottom = 36.0
+script = ExtResource("1_u3sqo")
+segments = []
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EnemyUI/healthbar"]
 layout_mode = 0
-offset_left = 15.0
-offset_top = 308.0
-offset_right = 55.0
-offset_bottom = 348.0
+offset_top = -1.999998
+offset_right = 3466.0
+offset_bottom = 718.0
+scale = Vector2(0.05, 0.05)
 
-[node name="Label" type="Label" parent="test/TextureButton"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "hurt"
+[node name="TextureRect1" type="TextureRect" parent="EnemyUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
 
-[node name="TextureButton2" type="TextureButton" parent="test"]
-modulate = Color(0, 1, 0, 1)
-layout_mode = 0
-offset_left = 89.0
-offset_top = 304.0
-offset_right = 129.0
-offset_bottom = 344.0
+[node name="TextureRect2" type="TextureRect" parent="EnemyUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
 
-[node name="Label" type="Label" parent="test/TextureButton2"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "heal
-"
+[node name="TextureRect3" type="TextureRect" parent="EnemyUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
 
-[connection signal="pressed" from="test/TextureButton" to="test" method="hurtPressed"]
-[connection signal="pressed" from="test/TextureButton2" to="test" method="healPressed"]
+[node name="TextureRect4" type="TextureRect" parent="EnemyUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect5" type="TextureRect" parent="EnemyUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
