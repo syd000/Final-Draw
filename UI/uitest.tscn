@@ -1,0 +1,90 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvqy5i40rep5v"]
+
+[ext_resource type="Texture2D" uid="uid://btepgtj2qihoe" path="res://UI/heart.png" id="1_fyqef"]
+[ext_resource type="Script" uid="uid://2dxq8piqrdh2" path="res://UI/healthbar/HealthUI.cs" id="1_u3sqo"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+layer = 2
+
+[node name="PlayerUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="healthbar" type="Control" parent="PlayerUI" node_paths=PackedStringArray("segments")]
+anchors_preset = 0
+offset_top = 446.0
+offset_right = 272.0
+offset_bottom = 480.0
+script = ExtResource("1_u3sqo")
+segments = []
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PlayerUI/healthbar"]
+layout_mode = 0
+offset_top = -1.999998
+offset_right = 3466.0
+offset_bottom = 718.0
+scale = Vector2(0.05, 0.05)
+
+[node name="TextureRect1" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect2" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect3" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect4" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect5" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="EnemyUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="healthbar" type="Control" parent="EnemyUI" node_paths=PackedStringArray("segments")]
+anchors_preset = 0
+offset_left = 466.0
+offset_top = 2.0
+offset_right = 738.0
+offset_bottom = 36.0
+script = ExtResource("1_u3sqo")
+segments = []
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EnemyUI/healthbar"]
+layout_mode = 0
+offset_top = -1.999998
+offset_right = 3466.0
+offset_bottom = 718.0
+scale = Vector2(0.05, 0.05)
+
+[node name="TextureRect1" type="TextureRect" parent="EnemyUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect2" type="TextureRect" parent="EnemyUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect3" type="TextureRect" parent="EnemyUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect4" type="TextureRect" parent="EnemyUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")
+
+[node name="TextureRect5" type="TextureRect" parent="EnemyUI/healthbar/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_fyqef")

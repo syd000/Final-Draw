@@ -1,6 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://dqc84rsctirno"]
+[gd_scene load_steps=3 format=3 uid="uid://dqc84rsctirno"]
 
-[ext_resource type="Script" uid="uid://duoaybl4ltmwt" path="res://scripts/player.cs" id="1_g2els"]
+[ext_resource type="Script" uid="uid://duoaybl4ltmwt" path="res://scripts/Player.cs" id="1_g2els"]
+[ext_resource type="Script" uid="uid://dsmwra2yfhcmc" path="res://scripts/Player.cs" id="1_g2els"]
+[ext_resource type="Script" uid="uid://tp2hia02wgpe" path="res://scripts/Health.cs" id="2_g2els"]
 
 [node name="player" type="Node2D"]
 script = ExtResource("1_g2els")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_g2els")

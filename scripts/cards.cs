@@ -7,7 +7,7 @@ using System.Runtime.CompilerServices;
 // Cards Class
 // YAA
 
-public partial class Card : Control
+public partial class Cards : Node2D
 {
 	public int id;
 	public float attack, defense; 
@@ -27,6 +27,7 @@ public partial class Card : Control
 	{
 	
 	}
+	
 
 	public void update_card(int card_id)
 	{
@@ -44,7 +45,7 @@ public partial class Card : Control
 			defense = 0.0f; // multiply by damage to be taken
 			time_to_heal = 4.0f;
 		}
-		else if(card_id == 3)
+		else if(card_id == 3) //heal
 		{
 			attack = 0.5f; 
 			defense = 0.5f; 
