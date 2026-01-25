@@ -10,8 +10,8 @@ public partial class ImuUdpReceiver : Node
 
     public bool AttackMotion;
     public bool DefenseMotion;
-
     public bool HealMotion;
+    public bool NormalMotion;
 
     public override void _Ready()
     {
@@ -35,9 +35,20 @@ public partial class ImuUdpReceiver : Node
 
     private void Handle(string msg)
     {
-        // Expect KEY = X_Motion (Attack_Motion, Defense_Motion,...)
-        // have to configure this based on the bounds that we want
+        var parts = msg.Split('=', 2);
+
+        //parts[0] should be "Key"
+        if (parts[0].Trim() != "Key")
+        {
+            return;
+        }
+
+        //parts[1] is everything after the =
+        var motion = parts[1].Trim();
+
+        AttackMotion = motion == "Attack_Motion";
+        DefenseMotion = motion == "Defense_Motion";
+        HealMotion = motion == "Heal_Motion";
+        NormalMotion = motion == "Normal_Motion";
     }
-
-
 }
