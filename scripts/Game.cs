@@ -128,8 +128,6 @@ public partial class Game : Node
 			player.defending = true; // fix defend
 			enemy.debuff = playerCards.defense;
 		}
-		GD.Print("PLAYER HEALTH :", playerHealth.currentHealth);
-		GD.Print("ENEMY HEALTH :", enemyHealth.currentHealth);
 
 	}
 	public void startHeal(Timer timer, Cards cards)
