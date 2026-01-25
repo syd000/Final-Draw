@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://d2daosnr1wkl4"]
+[gd_scene load_steps=28 format=3 uid="uid://d2daosnr1wkl4"]
 
 [ext_resource type="Script" uid="uid://dt535olxqb147" path="res://scripts/Game.cs" id="1_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://brb3wootywlgs" path="res://assets/sprites/background.png" id="1_yqjtg"]
@@ -6,13 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://dq1akt5oaw1fj" path="res://assets/sprites/enemy_sprite.png" id="2_p57ef"]
 [ext_resource type="AudioStream" uid="uid://8ste8b4v67je" path="res://assets/audio/background_track.mp3" id="3_vtaks"]
 [ext_resource type="PackedScene" uid="uid://dqc84rsctirno" path="res://scenes/player.tscn" id="4_iywne"]
-[ext_resource type="PackedScene" uid="uid://cg1d4f5vax6sp" path="res://UI/ui_healthbar.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://bvqy5i40rep5v" path="res://UI/uitest.tscn" id="5_iywne"]
 [ext_resource type="Texture2D" uid="uid://bsqcjcsyepjoj" path="res://assets/sprites/big_cards/back_card_sprite.png" id="6_gee14"]
 [ext_resource type="PackedScene" uid="uid://cxsala4xpsv37" path="res://scenes/menu.tscn" id="7_u5sy4"]
-[ext_resource type="Texture2D" uid="uid://c85b5g8foduvu" path="res://assets/sprites/big_cards/defense_card_sprite.png" id="9_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://by7je85nigyi1" path="res://scenes/enemy.tscn" id="10_dinhu"]
-[ext_resource type="Script" path="res://scripts/Enemy.cs" id="11_kvuet"]
 [ext_resource type="PackedScene" uid="uid://btcy7xlse6mra" path="res://scenes/card.tscn" id="12_dinhu"]
+[ext_resource type="PackedScene" uid="uid://c0esawcfu2nxj" path="res://scenes/end_screen.tscn" id="12_kvuet"]
 
 [sub_resource type="Animation" id="Animation_dinhu"]
 length = 0.001
@@ -26,7 +25,19 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(366.99997, 244.99997)]
+"values": [Vector2(-87.99997, -5.9999847)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(626, 417.00006)]
 }
 
 [sub_resource type="Animation" id="Animation_kvpfn"]
@@ -43,13 +54,75 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 20),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(265, 201), Vector2(387, 201)]
+"values": [Vector2(248, 137), Vector2(374, 201)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_kvuet"]
 _data = {
 &"RESET": SubResource("Animation_dinhu"),
 &"drift": SubResource("Animation_kvpfn")
+}
+
+[sub_resource type="Animation" id="Animation_vtaks"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(323, 146)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0tnpc"]
+resource_name = "float"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.89, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(323, 146), Vector2(323, 131), Vector2(323, 146)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.46666667, 0.93333334, 1.4, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1.2), Vector2(1, 1), Vector2(1, 0.9), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kvpfn"]
+_data = {
+&"RESET": SubResource("Animation_vtaks"),
+&"float": SubResource("Animation_0tnpc")
 }
 
 [sub_resource type="Animation" id="Animation_gee14"]
@@ -169,6 +242,42 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(542, 598), Vector2(542, 365.00003)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.3131256, 1.3131256)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_u5sy4"]
 resource_name = "float"
@@ -185,6 +294,42 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(542, 365.00003), Vector2(542, 358), Vector2(542, 365.00003)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.3131256, 1.3131256)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0tnpc"]
@@ -221,6 +366,30 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(317, 382)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_ca42v"]
 resource_name = "card_used"
@@ -236,9 +405,46 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(317, 382), Vector2(317, 560)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
 
 [sub_resource type="Animation" id="Animation_kvuet"]
 resource_name = "flip"
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -246,10 +452,46 @@ tracks/0/path = NodePath(".:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
+"times": PackedFloat32Array(0, 0.25, 0.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0, 1.2), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(317, 382)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:skew")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ir15t"]
@@ -257,68 +499,6 @@ _data = {
 &"RESET": SubResource("Animation_trtic"),
 &"card_used": SubResource("Animation_ca42v"),
 &"flip": SubResource("Animation_kvuet")
-}
-
-[sub_resource type="Animation" id="Animation_vtaks"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(323, 146)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_0tnpc"]
-resource_name = "float"
-length = 1.8
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.89, 1.8),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(323, 146), Vector2(323, 131), Vector2(323, 146)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.46666667, 0.93333334, 1.4, 1.8),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1, 1.2), Vector2(1, 1), Vector2(1, 0.9), Vector2(1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_kvpfn"]
-_data = {
-&"RESET": SubResource("Animation_vtaks"),
-&"float": SubResource("Animation_0tnpc")
 }
 
 [node name="Game" type="Node2D"]
@@ -329,7 +509,7 @@ position = Vector2(3.0517578e-05, 3.0517578e-05)
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="Background" type="Sprite2D" parent="Background"]
-position = Vector2(366.99997, 244.99997)
+position = Vector2(-87.99997, -5.9999847)
 scale = Vector2(1.3314517, 1.3314518)
 texture = ExtResource("1_yqjtg")
 
@@ -348,28 +528,62 @@ parameters/looping = true
 
 [node name="Menu" parent="." instance=ExtResource("7_u5sy4")]
 
-[node name="Tablecrop" type="Sprite2D" parent="."]
+[node name="Enemy" parent="." instance=ExtResource("10_dinhu")]
+
+[node name="EnemySprite" type="Sprite2D" parent="Enemy"]
+position = Vector2(323, 146)
+texture = ExtResource("2_p57ef")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Enemy/EnemySprite"]
+libraries = {
+&"": SubResource("AnimationLibrary_kvpfn")
+}
+autoplay = "float"
+
+[node name="Tablecrop" type="Sprite2D" parent="Enemy"]
 position = Vector2(318.99994, 356.99997)
 scale = Vector2(0.35912028, 0.35912034)
 texture = ExtResource("2_lnu2h")
 
-[node name="player" parent="." instance=ExtResource("4_iywne")]
+[node name="BackCardSprite" type="Sprite2D" parent="Enemy"]
+position = Vector2(305.00003, 214)
+rotation = -0.44698438
+scale = Vector2(0.49194562, 0.49194562)
+texture = ExtResource("6_gee14")
 
-[node name="Sprite2D2" type="Sprite2D" parent="player"]
+[node name="BackCardSprite3" type="Sprite2D" parent="Enemy"]
+position = Vector2(346, 215)
+rotation = 0.39420328
+scale = Vector2(0.49194556, 0.49194556)
+texture = ExtResource("6_gee14")
+
+[node name="BackCard" type="Sprite2D" parent="Enemy"]
+position = Vector2(325, 219)
+scale = Vector2(0.52035, 0.52035)
+texture = ExtResource("6_gee14")
+
+[node name="Player" parent="." instance=ExtResource("4_iywne")]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Player"]
 position = Vector2(276, 394.00003)
 rotation = -0.84693867
 texture = ExtResource("6_gee14")
 
-[node name="Sprite2D" type="Sprite2D" parent="player"]
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
 position = Vector2(295, 383.00003)
 rotation = -0.48199683
 texture = ExtResource("6_gee14")
 
-[node name="card" parent="." instance=ExtResource("12_dinhu")]
+[node name="Sprite2D3" type="Sprite2D" parent="Player"]
+position = Vector2(316.99997, 382)
+rotation = 0.002904147
+texture = ExtResource("6_gee14")
+
+[node name="Card" parent="." instance=ExtResource("12_dinhu")]
 position = Vector2(542, 365.00003)
 scale = Vector2(1.3131256, 1.3131256)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="card"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Card"]
 libraries = {
 &"": SubResource("AnimationLibrary_0tnpc")
 }
@@ -377,6 +591,17 @@ autoplay = "float"
 
 [node name="card_deck" parent="." instance=ExtResource("12_dinhu")]
 position = Vector2(317, 382)
+script = null
+
+[node name="temp" parent="card_deck" instance=ExtResource("12_dinhu")]
+script = null
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="card_deck/temp"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_ir15t")
+}
+autoplay = "flip"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="card_deck"]
 libraries = {
@@ -384,35 +609,10 @@ libraries = {
 }
 autoplay = "flip"
 
-[node name="enemy" parent="." instance=ExtResource("10_dinhu")]
-script = ExtResource("11_kvuet")
-
-[node name="EnemySprite" type="Sprite2D" parent="enemy"]
-position = Vector2(323, 146)
-texture = ExtResource("2_p57ef")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="enemy/EnemySprite"]
-libraries = {
-&"": SubResource("AnimationLibrary_kvpfn")
-}
-autoplay = "float"
-
-[node name="BackCardSprite" type="Sprite2D" parent="enemy"]
-position = Vector2(305.00003, 214)
-rotation = -0.44698438
-scale = Vector2(0.49194562, 0.49194562)
-texture = ExtResource("6_gee14")
-
-[node name="BackCardSprite3" type="Sprite2D" parent="enemy"]
-position = Vector2(346, 215)
-rotation = 0.39420328
-scale = Vector2(0.49194556, 0.49194556)
-texture = ExtResource("6_gee14")
-
-[node name="DefenseCardSprite" type="Sprite2D" parent="enemy"]
+[node name="CardEnemy" parent="." instance=ExtResource("12_dinhu")]
 position = Vector2(325, 219)
-scale = Vector2(0.52035, 0.52035)
-texture = ExtResource("9_0tnpc")
+scale = Vector2(0.52, 0.52)
 
-[node name="Timer" type="Timer" parent="."]
-autostart = true
+[node name="EndScreen" parent="." instance=ExtResource("12_kvuet")]
+layer = 5
+visible = false

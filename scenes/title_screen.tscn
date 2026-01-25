@@ -1,10 +1,291 @@
-[gd_scene load_steps=6 format=3 uid="uid://gifypbo6mkbe"]
+[gd_scene load_steps=29 format=3 uid="uid://gifypbo6mkbe"]
 
 [ext_resource type="Script" uid="uid://dum2kvt5tx2fs" path="res://scripts/TitleScreen.cs" id="1_sa3yf"]
 [ext_resource type="AudioStream" uid="uid://8ste8b4v67je" path="res://assets/audio/background_track.mp3" id="2_dc4i4"]
 [ext_resource type="Texture2D" uid="uid://brb3wootywlgs" path="res://assets/sprites/background.png" id="2_mgrm8"]
 [ext_resource type="FontFile" uid="uid://4b2rnigrme7v" path="res://assets/fonts/PixelOperator8.ttf" id="2_s4lrb"]
 [ext_resource type="Texture2D" uid="uid://boehqamiecs1b" path="res://assets/sprites/title_sprite.png" id="3_s4lrb"]
+[ext_resource type="Texture2D" uid="uid://8yjhaupb1qvb" path="res://assets/sprites/big_cards/attack_card_sprite.png" id="6_mykxm"]
+[ext_resource type="Texture2D" uid="uid://bsqcjcsyepjoj" path="res://assets/sprites/big_cards/back_card_sprite.png" id="7_tklts"]
+[ext_resource type="Texture2D" uid="uid://c85b5g8foduvu" path="res://assets/sprites/big_cards/defense_card_sprite.png" id="8_u26n3"]
+[ext_resource type="Texture2D" uid="uid://ivnl4b4flsjj" path="res://UI/heart0.png" id="9_ib7db"]
+[ext_resource type="Texture2D" uid="uid://dq1akt5oaw1fj" path="res://assets/sprites/enemy_sprite.png" id="10_tklts"]
+
+[sub_resource type="Animation" id="Animation_2fbfq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-87.99997, 2.0000153)]
+}
+
+[sub_resource type="Animation" id="Animation_0ctdu"]
+resource_name = "drift"
+length = 20.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 20),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-87.99997, 2.0000153), Vector2(-6, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8gwij"]
+_data = {
+&"RESET": SubResource("Animation_2fbfq"),
+&"drift": SubResource("Animation_0ctdu")
+}
+
+[sub_resource type="Animation" id="Animation_mykxm"]
+resource_name = "sway"
+length = 5.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.57, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -0.13439035240356317, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_tklts"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u26n3"]
+_data = {
+&"RESET": SubResource("Animation_tklts"),
+&"sway": SubResource("Animation_mykxm")
+}
+
+[sub_resource type="Animation" id="Animation_u26n3"]
+resource_name = "sway"
+length = 7.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.48, 7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.2007128639793479, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ib7db"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_frs5l"]
+_data = {
+&"RESET": SubResource("Animation_ib7db"),
+&"sway": SubResource("Animation_u26n3")
+}
+
+[sub_resource type="Animation" id="Animation_mynnq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(98, 374)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.51740146]
+}
+
+[sub_resource type="Animation" id="Animation_frs5l"]
+resource_name = "sway"
+length = 10.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(98, 374), Vector2(98, 374), Vector2(98, 374)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [-0.51740146, -0.6510078109938852, -0.51740146]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e8tpv"]
+_data = {
+&"RESET": SubResource("Animation_mynnq"),
+&"sway": SubResource("Animation_frs5l")
+}
+
+[sub_resource type="Animation" id="Animation_e8tpv"]
+resource_name = "sway"
+length = 8.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.47286618, 0.2722713633111158, 0.47286618]
+}
+
+[sub_resource type="Animation" id="Animation_4qe4i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.47286618]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p07av"]
+_data = {
+&"RESET": SubResource("Animation_4qe4i"),
+&"sway": SubResource("Animation_e8tpv")
+}
+
+[sub_resource type="Animation" id="Animation_khjys"]
+resource_name = "sway"
+length = 10.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5.07, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.06632251157578473, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5.07, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(4.7508597, 4.7508597), Vector2(5.091, 5.091), Vector2(4.7508597, 4.7508597)]
+}
+
+[sub_resource type="Animation" id="Animation_174rq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4.7508597, 4.7508597)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lrxh4"]
+_data = {
+&"RESET": SubResource("Animation_174rq"),
+&"sway": SubResource("Animation_khjys")
+}
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -20,11 +301,18 @@ parameters/looping = true
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 0
-offset_top = 5.0
-offset_right = 128.0
-offset_bottom = 133.0
+offset_left = -87.99997
+offset_top = 2.0000153
+offset_right = 538.0
+offset_bottom = 419.0
 scale = Vector2(1.1626012, 1.1626012)
 texture = ExtResource("2_mgrm8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background"]
+libraries = {
+&"": SubResource("AnimationLibrary_8gwij")
+}
+autoplay = "drift"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -58,6 +346,84 @@ text = "Exit"
 position = Vector2(337, 157)
 scale = Vector2(0.16870986, 0.16870986)
 texture = ExtResource("3_s4lrb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_u26n3")
+}
+autoplay = "sway"
+
+[node name="AttackCardSprite" type="Sprite2D" parent="."]
+position = Vector2(124, 327)
+texture = ExtResource("6_mykxm")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="AttackCardSprite"]
+libraries = {
+&"": SubResource("AnimationLibrary_frs5l")
+}
+autoplay = "sway"
+
+[node name="BackCardSprite" type="Sprite2D" parent="."]
+position = Vector2(98, 374)
+rotation = -0.51740146
+texture = ExtResource("7_tklts")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BackCardSprite"]
+libraries = {
+&"": SubResource("AnimationLibrary_e8tpv")
+}
+autoplay = "sway"
+
+[node name="DefenseCardSprite" type="Sprite2D" parent="."]
+position = Vector2(549, 145)
+rotation = 0.47286618
+scale = Vector2(1.0833781, 1.0833781)
+skew = -0.116937056
+texture = ExtResource("8_u26n3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="DefenseCardSprite"]
+libraries = {
+&"": SubResource("AnimationLibrary_p07av")
+}
+autoplay = "sway"
+
+[node name="Heart0" type="Sprite2D" parent="."]
+position = Vector2(42.000008, 43.00001)
+scale = Vector2(4.7508597, 4.7508597)
+texture = ExtResource("9_ib7db")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Heart0"]
+libraries = {
+&"": SubResource("AnimationLibrary_lrxh4")
+}
+autoplay = "sway"
+
+[node name="Heart1" type="Sprite2D" parent="."]
+position = Vector2(41, 104)
+scale = Vector2(4.7508597, 4.7508597)
+texture = ExtResource("9_ib7db")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Heart1"]
+libraries = {
+&"": SubResource("AnimationLibrary_lrxh4")
+}
+autoplay = "sway"
+
+[node name="Heart2" type="Sprite2D" parent="."]
+position = Vector2(39.999996, 166.99998)
+scale = Vector2(4.7508597, 4.7508597)
+texture = ExtResource("9_ib7db")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Heart2"]
+libraries = {
+&"": SubResource("AnimationLibrary_lrxh4")
+}
+autoplay = "sway"
+
+[node name="EnemySprite" type="Sprite2D" parent="."]
+position = Vector2(552, 393)
+scale = Vector2(0.58784467, 0.58784467)
+texture = ExtResource("10_tklts")
 
 [connection signal="pressed" from="VBoxContainer/Start" to="." method="OnStartPressed"]
 [connection signal="pressed" from="VBoxContainer/Controls" to="." method="OnControlsPressed"]
