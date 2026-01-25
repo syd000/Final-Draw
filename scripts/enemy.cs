@@ -10,11 +10,11 @@ public partial class Enemy : Node2D
 	public int max_health = 20;
    
 	public int current_state;
-    public float debuff;
+	public float debuff;
 	public override void _Ready()
 	{
 		current_state = 0;
-        debuff = 1;
+		debuff = 1;
 		health = GetNode<Health>("Health");
 	}
 

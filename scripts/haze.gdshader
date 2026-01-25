@@ -5,6 +5,7 @@ uniform float blur_radius : hint_range(0, 1) = 0.2; // Radius of the blur effect
 uniform float blur_amount : hint_range(0, 5) = 1.0; // Strength of the blur effect
 uniform float blur_inner : hint_range(0, 1) = 0.6; // Inner edge of the blur effect
 uniform float blur_outer : hint_range(0, 1) = 0.66; // Outer edge of the blur effect
+[Export] public ColorRect haze;
 
 void fragment() {
     // Original color of the pixel from the screen

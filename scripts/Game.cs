@@ -2,6 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 using System.Net;
+
 public partial class Game : Node
 {
 	public Health playerHealth;
@@ -17,6 +18,17 @@ public partial class Game : Node
 	public Cards playerCards;
 	private int id;
 	private Random rnd;
+	
+	// enemy turns red when player infliccts damage
+	public Sprite2D enemySprite;
+	private Color normalColor = Colors.White;
+	private Color hitColor = Colors.Red;
+	
+	// animator
+	private AnimationPlayer cardAnim;
+	private AnimationPlayer deckAnim;
+	private AnimationPlayer tempAnim;
+	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -28,6 +40,7 @@ public partial class Game : Node
 		UI = GetNode<CanvasLayer>("ui_healthbar");
 		playerHealthUI = UI.GetNode<HealthUI>("PlayerUI/healthbar");
 		enemyHealthUI = UI.GetNode<HealthUI>("EnemyUI/healthbar");
+		enemySprite = GetNode<Sprite2D>("Enemy/EnemySprite");
 
 		enemyTimer = GetNode<Timer>("Timer");
 		healTimer = new Timer();
@@ -35,24 +48,31 @@ public partial class Game : Node
 		defenseTimer = new Timer();
 		defenseTimer.WaitTime = 2; ///defense lock
 		
+		cardAnim = GetNode<AnimationPlayer>("Card/AnimationPlayer");
+		deckAnim = GetNode<AnimationPlayer>("card_deck/AnimationPlayer");
+		tempAnim = GetNode<AnimationPlayer>("card_deck/temp/AnimationPlayer2");
+		
 		AddChild(healTimer);
 		AddChild(defenseTimer);
 
 		playerCards = GetNode<Cards>("Card");
 
 		playerHealth.HealthChanged += playerHealthUI.UpdateHealth;
-    	enemyHealth.HealthChanged += enemyHealthUI.UpdateHealth;
+		enemyHealth.HealthChanged += enemyHealthUI.UpdateHealth;
 
 		enemyTimer.Timeout += timerAttack;	
 		healTimer.Timeout += timerHeal;
 		defenseTimer.Timeout += timerDefense;
 
 		playerHealthUI.UpdateHealth(playerHealth.currentHealth, playerHealth.maxHealth);
-		enemyHealthUI.UpdateHealth(enemyHealth.currentHealth, enemyHealth.maxHealth);	
+		enemyHealthUI.UpdateHealth(enemyHealth.currentHealth, enemyHealth.maxHealth);
+		
+		id = rnd.Next(0,3);
+		playerCards.update_card(id);	
 
 	}
-    public override void _Input(InputEvent e)
-    {
+	public override void _Input(InputEvent e)
+	{
 		id = rnd.Next(0,4);
 		if (player.defending)
 		{
@@ -65,8 +85,11 @@ public partial class Game : Node
 		} else if (e.IsActionPressed("attack"))
 		{
 			player.attack(enemyHealth, playerCards.attack);
+			
+			hitRed();
+			
 			playerCards.update_card(id);
-			GD.Print("attacked",playerCards.id);
+			GD.Print("attacked ",playerCards.id);
 		} else if (e.IsActionPressed("defend"))
 		{
 			defenseTimer.Start();
@@ -75,7 +98,7 @@ public partial class Game : Node
 			GD.Print("defend",playerCards.id);
 		}
 
-    }
+	}
 	public void startHeal()
 	{
 		if (healTimer.IsStopped())
@@ -112,4 +135,22 @@ public partial class Game : Node
 		enemy.debuff= 1.0f;
 		playerCards.update_card(id);
 	} 
+	
+	public async void hitRed()
+	{
+		// enemy turns red when player infliccts damage
+		cardAnim.Play("attack");
+		await ToSignal(cardAnim, AnimationPlayer.SignalName.AnimationFinished);
+		cardAnim.Play("card_to_be_used");
+		tempAnim.Play("card_used");
+		await ToSignal(tempAnim, AnimationPlayer.SignalName.AnimationFinished);
+		deckAnim.Play("flip");
+		await ToSignal(deckAnim, AnimationPlayer.SignalName.AnimationFinished);
+		await ToSignal(cardAnim, AnimationPlayer.SignalName.AnimationFinished);
+		
+		enemySprite.Modulate = hitColor;
+		await ToSignal(GetTree().CreateTimer(0.15f), "timeout");
+		enemySprite.Modulate = normalColor;
+		cardAnim.Play("float");
+	}
 }
