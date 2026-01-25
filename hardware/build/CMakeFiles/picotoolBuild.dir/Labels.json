@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/CMakeFiles/picotoolBuild"
+		},
+		{
+			"file" : "/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/CMakeFiles/picotoolBuild.rule"
+		},
+		{
+			"file" : "/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/CMakeFiles/picotoolBuild-complete.rule"
+		},
+		{
+			"file" : "/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-build.rule"
+		},
+		{
+			"file" : "/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-configure.rule"
+		},
+		{
+			"file" : "/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-download.rule"
+		},
+		{
+			"file" : "/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-install.rule"
+		},
+		{
+			"file" : "/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-mkdir.rule"
+		},
+		{
+			"file" : "/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-patch.rule"
+		},
+		{
+			"file" : "/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-test.rule"
+		},
+		{
+			"file" : "/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/picotool/src/picotoolBuild-stamp/picotoolBuild-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"picotoolBuild"
+		],
+		"name" : "picotoolBuild"
+	}
+}

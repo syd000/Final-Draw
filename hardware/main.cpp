@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include "pico/stdlib.h"
 
-sleep
 
 int main(void){
 

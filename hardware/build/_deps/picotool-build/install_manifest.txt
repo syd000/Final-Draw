@@ -1,0 +1,7 @@
+/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/_deps/picotool/picotool
+/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/_deps/picotool/picotoolTargets.cmake
+/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/_deps/picotool/picotoolTargets-release.cmake
+/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/_deps/picotool/picotoolConfig.cmake
+/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/_deps/picotool/picotoolConfigVersion.cmake
+/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/_deps/picotool/enc_bootloader.elf
+/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/_deps/picotool/enc_bootloader_mbedtls.elf

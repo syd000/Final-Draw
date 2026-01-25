@@ -19,7 +19,7 @@ target_include_directories(hardware PRIVATE
 )
 
 target_link_libraries( hardware
-    pico_stdlib_headers
+    pico_stdlib
     hardware_i2c
 )
 
