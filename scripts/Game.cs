@@ -55,11 +55,14 @@ public partial class Game : Node
 		healTimer = new Timer();
 		healTimer.OneShot = true;
 		defenseTimer = new Timer();
+		defenseTimer.OneShot = true;
 		defenseTimer.WaitTime = 2; ///defense lock
 		enemyHealTimer = new Timer();
 		enemyHealTimer.OneShot = true;
 		enemyDefenseTimer = new Timer();
 		enemyDefenseTimer.WaitTime = 2; ///defense lock
+		enemyDefenseTimer.OneShot = true;
+
 		
 		cardAnim = GetNode<AnimationPlayer>("Card/AnimationPlayer");
 		deckAnim = GetNode<AnimationPlayer>("card_deck/AnimationPlayer");
@@ -132,7 +135,7 @@ private void advanceCards(Cards card)
 
 		if (player.defending)
 		{
-
+			return;
 		} else if (e.IsActionPressed("heal"))
 		{
 			startHeal(healTimer, playerCards);
@@ -192,6 +195,7 @@ private void advanceCards(Cards card)
 	private void doDefensePlayer()
 	{
 		Defense(player,enemy,playerCards,playerID);
+
 	}
 	private void doHealTimer()
 	{
@@ -220,6 +224,7 @@ private void advanceCards(Cards card)
 	{
 		thrower.defending = false;
 		reciever.debuff= 1.0f;
+
 		advanceCards(cards);
 		GD.Print(thrower.Name,": DEFENDS");
 	} 
