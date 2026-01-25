@@ -1,9 +1,7 @@
-<<<<<<< HEAD
+Sprite2D
 CanvasLayer
-=======
 TextureRect
 Timer
->>>>>>> 6a309daba6c67f3650030a02d03438fac60c3c09
 Control
 Label
 RichTextLabel
@@ -14,6 +12,3 @@ TileMapLayer
 Node2D
 Node2D
 AudioStreamPlayer2D
-Sprite2D
-AnimationPlayer
-Button

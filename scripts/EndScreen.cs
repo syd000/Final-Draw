@@ -8,8 +8,6 @@ public partial class EndScreen : CanvasLayer
 		GetNode<Button>("Back").GrabFocus();
 	}
 
-	
-
 	public void ShowEndScreen(bool playerWon)
 	{
 		titleLabel.Text = playerWon ? "YOU WIN!" : "YOU LOSE!";
@@ -17,6 +15,7 @@ public partial class EndScreen : CanvasLayer
 	}
 	private void OnBackPressed()
 	{
+		// after seeing msg
 		GetTree().ChangeSceneToFile("res://scenes/title_screen.tscn");
 	}
 }

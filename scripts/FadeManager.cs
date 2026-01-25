@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Godot;
 using System.Threading.Tasks;
 
 public partial class FadeManager : CanvasLayer
@@ -10,7 +11,7 @@ public partial class FadeManager : CanvasLayer
 	{
 		var tween = CreateTween();
 		tween.TweenProperty(rect, "modulate:a", 1f, 0.4f);
-		await ToSignal(tween, Tween.SignalName.Finished);
+		await ToSignal(tween, "finished");
 	}
 
 	public async Task FadeIn()
@@ -18,12 +19,6 @@ public partial class FadeManager : CanvasLayer
 		var tween = CreateTween();
 		tween.TweenProperty(rect, "modulate:a", 0f, 0.4f);
 		await ToSignal(tween, "finished");
-	}
-	public async Task FadeToScene(string scenePath)
-	{
-		await FadeOut();
-		GetTree().ChangeSceneToFile(scenePath);
-		await FadeIn();
 	}
 }
 /*
