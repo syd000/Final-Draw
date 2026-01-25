@@ -1,3 +1,4 @@
+Node
 AnimationPlayer
 Sprite2D
 CanvasLayer
@@ -8,7 +9,6 @@ Label
 RichTextLabel
 ColorRect
 Timer
-Node
 TileMapLayer
 Node2D
 Node2D
