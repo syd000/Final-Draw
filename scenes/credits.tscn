@@ -1,8 +1,46 @@
-[gd_scene load_steps=4 format=3 uid="uid://c6pb80qn8afmv"]
+[gd_scene load_steps=7 format=3 uid="uid://c6pb80qn8afmv"]
 
 [ext_resource type="Script" uid="uid://wgmcla7q0kg1" path="res://scripts/Credits.cs" id="1_0ctdu"]
 [ext_resource type="FontFile" uid="uid://4b2rnigrme7v" path="res://assets/fonts/PixelOperator8.ttf" id="2_0ctdu"]
 [ext_resource type="Texture2D" uid="uid://brb3wootywlgs" path="res://assets/sprites/background.png" id="2_2fbfq"]
+
+[sub_resource type="Animation" id="Animation_0ctdu"]
+resource_name = "drift"
+length = 10.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.98, 10),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-9, 2), Vector2(-86, 2), Vector2(-9, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_2fbfq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-87.99997, 2.0000153)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8gwij"]
+_data = {
+&"RESET": SubResource("Animation_2fbfq"),
+&"drift": SubResource("Animation_0ctdu")
+}
 
 [node name="Credits" type="Control"]
 layout_mode = 3
@@ -15,11 +53,18 @@ script = ExtResource("1_0ctdu")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 0
-offset_top = 5.0
-offset_right = 128.0
-offset_bottom = 133.0
+offset_left = -87.99997
+offset_top = 2.0000153
+offset_right = 538.0
+offset_bottom = 419.00006
 scale = Vector2(1.1623161, 1.1623161)
 texture = ExtResource("2_2fbfq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background"]
+libraries = {
+&"": SubResource("AnimationLibrary_8gwij")
+}
+autoplay = "drift"
 
 [node name="Back" type="Button" parent="."]
 layout_mode = 0
