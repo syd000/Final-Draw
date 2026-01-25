@@ -14,8 +14,8 @@ public partial class Game : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		player = GetNode<Player>("player");
-		enemy = GetNode<Enemy>("enemy");
+		player = GetNode<Player>("Player");
+		enemy = GetNode<Enemy>("Enemy");
 		playerHealth = player.GetNode<Health>("Health");
 		enemyHealth = enemy.GetNode<Health>("Health");
 		UI = GetNode<CanvasLayer>("ui_healthbar");
