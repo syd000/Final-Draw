@@ -1,3 +1,4 @@
+AnimationPlayer
 Sprite2D
 CanvasLayer
 TextureRect
@@ -11,4 +12,3 @@ Node
 TileMapLayer
 Node2D
 Node2D
-AudioStreamPlayer2D
