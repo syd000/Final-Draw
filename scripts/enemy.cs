@@ -10,11 +10,11 @@ public partial class Enemy : Node2D
 	public int max_health = 20;
    
 	public int current_state;
-
-
+    public float debuff;
 	public override void _Ready()
 	{
 		current_state = 0;
+        debuff = 1;
 		health = GetNode<Health>("Health");
 	}
 
@@ -36,7 +36,7 @@ public partial class Enemy : Node2D
 	}
 	public void attack(Health target, float points)
 	{
-		target.Damage(points); //placeholder, replace with card types and values
+		target.Damage(points*debuff); //placeholder, replace with card types and values
 	}
 	public void defend(Health target, float points)
 	{

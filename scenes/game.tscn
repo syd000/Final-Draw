@@ -394,11 +394,11 @@ position = Vector2(295, 383.00003)
 rotation = -0.48199683
 texture = ExtResource("6_gee14")
 
-[node name="card" parent="." instance=ExtResource("12_dinhu")]
+[node name="Card" parent="." instance=ExtResource("12_dinhu")]
 position = Vector2(542, 365.00003)
 scale = Vector2(1.3131256, 1.3131256)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="card"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Card"]
 libraries = {
 &"": SubResource("AnimationLibrary_0tnpc")
 }
@@ -406,6 +406,7 @@ autoplay = "float"
 
 [node name="card_deck" parent="." instance=ExtResource("12_dinhu")]
 position = Vector2(317, 382)
+script = null
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="card_deck"]
 libraries = {

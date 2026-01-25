@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 CanvasLayer
+=======
+TextureRect
+Timer
+>>>>>>> 6a309daba6c67f3650030a02d03438fac60c3c09
 Control
 Label
 RichTextLabel
