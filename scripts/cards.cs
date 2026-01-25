@@ -5,7 +5,6 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
 // Cards Class
-// YAA
 
 public partial class Cards : Node2D
 {
@@ -18,6 +17,7 @@ public partial class Cards : Node2D
 	public override void _Ready()
 	{
 		id = 1;
+		//default change points
 		attack = 1.0f;
 		defense = 1.0f;
 		time_to_heal = 1.0f;
