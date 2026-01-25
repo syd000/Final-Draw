@@ -100,7 +100,7 @@ public partial class Game : Node
 	}
 
 
-    public override void _Input(InputEvent e)
+	public override void _Input(InputEvent e)
 	{
 		if (gameEnded)
 		{return;}

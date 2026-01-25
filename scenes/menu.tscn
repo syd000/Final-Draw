@@ -20,6 +20,7 @@ theme_override_fonts/font = ExtResource("2_con2f")
 text = "<3"
 
 [node name="pause_menu" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
