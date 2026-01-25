@@ -4,7 +4,7 @@ using System;
 public partial class Health : Node
 {
 	// Called when the node enters the scene tree for the first time.
-	[Export] public float maxHealth = 5.0f;
+	[Export] public float maxHealth = 10.0f;
 	public float currentHealth{get;private set;}
 	[Signal] public delegate void HealthChangedEventHandler(float current, float maxHealth);
 	public override void _Ready()
