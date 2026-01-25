@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://btcy7xlse6mra"]
 
-[ext_resource type="Script" uid="uid://cfegotqa4ib1b" path="res://scripts/Cards.cs" id="1_6u4wf"]
+[ext_resource type="Script" uid="uid://uymq17xlmu2g" path="res://scripts/Cards.cs" id="1_6u4wf"]
 [ext_resource type="Texture2D" uid="uid://8yjhaupb1qvb" path="res://assets/sprites/big_cards/attack_card_sprite.png" id="2_6u4wf"]
 [ext_resource type="Texture2D" uid="uid://bsqcjcsyepjoj" path="res://assets/sprites/big_cards/back_card_sprite.png" id="2_sy11y"]
 [ext_resource type="Texture2D" uid="uid://c85b5g8foduvu" path="res://assets/sprites/big_cards/defense_card_sprite.png" id="4_6ligt"]
@@ -15,3 +15,4 @@ blueSprite = ExtResource("4_6ligt")
 greenSprite = ExtResource("5_8w5pg")
 
 [node name="card_sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_6u4wf")

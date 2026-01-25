@@ -581,10 +581,6 @@ texture = ExtResource("6_gee14")
 
 [node name="card_deck" parent="." instance=ExtResource("12_dinhu")]
 position = Vector2(317, 382)
-backSprite = null
-redSprite = null
-blueSprite = null
-greenSprite = null
 
 [node name="temp" parent="card_deck" instance=ExtResource("12_dinhu")]
 script = null
