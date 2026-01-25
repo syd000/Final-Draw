@@ -3,7 +3,15 @@
 ---
 
 ```md
-Imagine that you're the owner of a MAJORLY POPULAR Casino in {somewhere}. You're so rich that everyone wants to steal from you. TODAY is your lucky day! You just managed to catch a cheater try to embezzele YOUR Casino out of 10 million dollars. Now they have to play you in a game of life or death. This is The Final Draw!
+Imagine that you're the owner of a MAJORLY POPULAR Casino. 
+
+You're so rich that everyone wants to steal from you. 
+
+TODAY is your lucky day! You just managed to catch a cheater try to embezzele YOUR Casino out of **10 million dollars**. 
+
+Now they have to play you in a game of life or death. 
+
+__This is The Final Draw!__
 ```
 
 ---
@@ -61,8 +69,10 @@ In normal mode all of the stats are normalized to an average of each of the cond
 If you would like to see our development process:
 - GDD
 - Video Demo
+- Devpost
 
 Please look at the links below!
 
 - [Group Process Document](https://docs.google.com/document/d/1LP4-fN-NJs9gNnOSszNN9uSB3pBVANVCd8lqh26bKgQ/edit?usp=sharing)
 - [Video Link](tbd)
+- [Devpost]()
