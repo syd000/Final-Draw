@@ -14,6 +14,7 @@ public partial class Cards : Node2D
 	public float time_to_heal, defense_time = 2.0f;
 
 	public bool card_used = false; 
+	
 
 	public override void _Ready()
 	{

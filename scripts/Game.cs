@@ -11,6 +11,7 @@ public partial class Game : Node
 	public HealthUI playerHealthUI;
 	public HealthUI enemyHealthUI;
 	public Timer enemyTimer;
+	
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -25,7 +26,7 @@ public partial class Game : Node
 		enemyTimer = GetNode<Timer>("Timer");
 
 		playerHealth.HealthChanged += playerHealthUI.UpdateHealth;
-    	enemyHealth.HealthChanged += enemyHealthUI.UpdateHealth;
+		enemyHealth.HealthChanged += enemyHealthUI.UpdateHealth;
 
 		enemyTimer.Timeout += timerAttack;	
 
@@ -33,7 +34,7 @@ public partial class Game : Node
 		enemyHealthUI.UpdateHealth(enemyHealth.currentHealth, enemyHealth.maxHealth);	
 	}
 	public override void _Process(double delta)
-    {
+	{
 		if (Input.IsActionJustPressed("attack"))
 		{
 			player.attack(enemyHealth, 1);
@@ -48,7 +49,7 @@ public partial class Game : Node
 			GD.Print("heal");
 		}
 
-    }
+	}
 	public void timerAttack()
 	{
 		enemy.attack(playerHealth,1);

@@ -11,6 +11,7 @@ public partial class Enemy : Node2D
    
 	public int current_state;
 
+
 	public override void _Ready()
 	{
 		current_state = 0;

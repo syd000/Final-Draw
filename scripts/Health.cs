@@ -12,21 +12,21 @@ public partial class Health : Node
 		currentHealth = maxHealth;
 	}
 	public void Damage(float damagePoints)
-    {
-        if (currentHealth > 0)
-        {
-            currentHealth -= damagePoints;
-        }
-        EmitSignal(SignalName.HealthChanged, currentHealth, maxHealth);
-    }
-    public void Heal(float healingPoints)
-    {
-        if (currentHealth < maxHealth)
-        {
-            currentHealth += healingPoints;
-        }
-        EmitSignal(SignalName.HealthChanged, currentHealth, maxHealth);
+	{
+		if (currentHealth > 0)
+		{
+			currentHealth -= damagePoints;
+		}
+		EmitSignal(SignalName.HealthChanged, currentHealth, maxHealth);
+	}
+	public void Heal(float healingPoints)
+	{
+		if (currentHealth < maxHealth)
+		{
+			currentHealth += healingPoints;
+		}
+		EmitSignal(SignalName.HealthChanged, currentHealth, maxHealth);
 
-    }
+	}
 
 }
