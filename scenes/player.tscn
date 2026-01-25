@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dqc84rsctirno"]
 
-[ext_resource type="Script" uid="uid://be5lv1dby4p8r" path="res://scripts/Player.cs" id="1_g2els"]
+[ext_resource type="Script" uid="uid://bc1gbjqxa0o2f" path="res://scripts/Player.cs" id="1_g2els"]
 [ext_resource type="Script" uid="uid://tp2hia02wgpe" path="res://scripts/Health.cs" id="2_g2els"]
 
 [node name="Player" type="Node2D"]

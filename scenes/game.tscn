@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://d2daosnr1wkl4"]
+[gd_scene load_steps=28 format=3 uid="uid://d2daosnr1wkl4"]
 
 [ext_resource type="Script" uid="uid://dt535olxqb147" path="res://scripts/Game.cs" id="1_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://brb3wootywlgs" path="res://assets/sprites/background.png" id="1_yqjtg"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cxsala4xpsv37" path="res://scenes/menu.tscn" id="7_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://by7je85nigyi1" path="res://scenes/enemy.tscn" id="10_dinhu"]
 [ext_resource type="PackedScene" uid="uid://btcy7xlse6mra" path="res://scenes/card.tscn" id="12_dinhu"]
+[ext_resource type="PackedScene" uid="uid://c0esawcfu2nxj" path="res://scenes/end_screen.tscn" id="12_kvuet"]
 
 [sub_resource type="Animation" id="Animation_dinhu"]
 length = 0.001
@@ -580,9 +581,8 @@ libraries = {
 }
 autoplay = "float"
 
-[node name="card_deck" parent="." node_paths=PackedStringArray("sprite") instance=ExtResource("12_dinhu")]
+[node name="card_deck" parent="." instance=ExtResource("12_dinhu")]
 position = Vector2(317, 382)
-sprite = NodePath("")
 
 [node name="temp" parent="card_deck" instance=ExtResource("12_dinhu")]
 
@@ -601,3 +601,7 @@ autoplay = "flip"
 
 [node name="Timer" type="Timer" parent="."]
 autostart = true
+
+[node name="EndScreen" parent="." instance=ExtResource("12_kvuet")]
+layer = 5
+visible = false
