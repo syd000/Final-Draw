@@ -10,6 +10,7 @@ public partial class Game : Node
 	public Enemy enemy;
 	public HealthUI playerHealthUI;
 	public HealthUI enemyHealthUI;
+	public Timer enemyTimer;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -18,16 +19,18 @@ public partial class Game : Node
 		playerHealth = player.GetNode<Health>("Health");
 		enemyHealth = enemy.GetNode<Health>("Health");
 		UI = GetNode<CanvasLayer>("CanvasLayer");
-		playerHealthUI = UI.GetNode<HealthUI>("healthbarPlayer");
-		enemyHealthUI = UI.GetNode<HealthUI>("healthbarEnemy");
+		playerHealthUI = UI.GetNode<HealthUI>("PlayerUI/healthbar");
+		enemyHealthUI = UI.GetNode<HealthUI>("EnemyUI/healthbar");
+
+		enemyTimer = GetNode<Timer>("Timer");
 
 		playerHealth.HealthChanged += playerHealthUI.UpdateHealth;
     	enemyHealth.HealthChanged += enemyHealthUI.UpdateHealth;
 
-		playerHealthUI.UpdateHealth(playerHealth.currentHealth);
-		enemyHealthUI.UpdateHealth(enemyHealth.currentHealth);
+		enemyTimer.Timeout += timerAttack;	
 
-		
+		playerHealthUI.UpdateHealth(playerHealth.currentHealth, playerHealth.maxHealth);
+		enemyHealthUI.UpdateHealth(enemyHealth.currentHealth, enemyHealth.maxHealth);	
 	}
 	public override void _Process(double delta)
     {
@@ -46,4 +49,9 @@ public partial class Game : Node
 		}
 
     }
+	public void timerAttack()
+	{
+		enemy.attack(playerHealth,1);
+		enemyTimer.Start();
+	}
 }

@@ -6,8 +6,7 @@ public partial class Health : Node
 	// Called when the node enters the scene tree for the first time.
 	[Export] public float maxHealth = 5.0f;
 	public float currentHealth{get;private set;}
-	[Signal]
-	public delegate void HealthChangedEventHandler(float current);
+	[Signal] public delegate void HealthChangedEventHandler(float current, float maxHealth);
 	public override void _Ready()
 	{
 		currentHealth = maxHealth;
@@ -18,8 +17,7 @@ public partial class Health : Node
         {
             currentHealth -= damagePoints;
         }
-        EmitSignal(SignalName.HealthChanged, currentHealth);
-		GD.Print("Health signal emitted: ", currentHealth);
+        EmitSignal(SignalName.HealthChanged, currentHealth, maxHealth);
     }
     public void Heal(float healingPoints)
     {
@@ -27,8 +25,7 @@ public partial class Health : Node
         {
             currentHealth += healingPoints;
         }
-        EmitSignal(SignalName.HealthChanged, currentHealth);
-		GD.Print("Health signal emitted: ", currentHealth);
+        EmitSignal(SignalName.HealthChanged, currentHealth, maxHealth);
 
     }
 

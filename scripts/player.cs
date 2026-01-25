@@ -30,11 +30,8 @@ public partial class Player : Node2D
 	}
 	public void attack(Health target, float points)
     {
-		if (defending)
-		{
-			target.Damage(points);
-		}
-        target.Damage(points*2); //placeholder, replace with card types and values
+
+        target.Damage(points); //placeholder, replace with card types and values
     }
     public void defend()
     {
