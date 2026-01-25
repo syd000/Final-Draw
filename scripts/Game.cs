@@ -97,6 +97,7 @@ public partial class Game : Node
     public override void _Input(InputEvent e)
 	{
 		playerID = rnd.Next(0,4);
+
 		if (player.defending)
 		{
 
