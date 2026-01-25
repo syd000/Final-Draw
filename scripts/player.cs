@@ -2,6 +2,7 @@ using Godot;
 using System; 
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+
 public partial class Player : Node2D
 {
 	[Export] public Cards current_card;
@@ -9,7 +10,7 @@ public partial class Player : Node2D
 	public Health health;
 	public int current_state; 
 	public bool defending = false;
-
+	
 
 	// player technically constructor 
 	public override void _Ready()
@@ -30,7 +31,6 @@ public partial class Player : Node2D
 	}
 	public void attack(Health target, float points)
 	{
-
 		target.Damage(points); //placeholder, replace with card types and values
 	}
 	public void heal(Health target, float points)
