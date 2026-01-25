@@ -1,6 +1,4 @@
 /home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/CMakeFiles/hardware.dir
-/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/CMakeFiles/picotoolForceReconfigure.dir
-/home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/CMakeFiles/picotoolBuild.dir
 /home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/CMakeFiles/edit_cache.dir
 /home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/CMakeFiles/rebuild_cache.dir
 /home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/pico-sdk/CMakeFiles/edit_cache.dir

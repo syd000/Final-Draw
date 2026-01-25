@@ -65,4 +65,14 @@ CMakeFiles/hardware.dir/main.cpp.o: \
  /home/sreer/pico/pico-sdk/src/rp2040/hardware_structs/include/hardware/structs/resets.h \
  /home/sreer/pico/pico-sdk/src/rp2040/hardware_regs/include/hardware/regs/resets.h \
  /home/sreer/pico/pico-sdk/src/rp2_common/pico_stdio_uart/include/pico/stdio_uart.h \
- /home/sreer/pico/pico-sdk/src/rp2_common/pico_stdio_usb/include/pico/stdio_usb.h
+ /home/sreer/pico/pico-sdk/src/rp2_common/pico_stdio_usb/include/pico/stdio_usb.h \
+ /home/sreer/Swamphacks/swamphacks_qwerty/hardware/accel_i2c.h \
+ /usr/include/newlib/string.h /usr/include/newlib/sys/_locale.h \
+ /usr/include/newlib/strings.h /usr/include/newlib/sys/string.h \
+ /home/sreer/pico/pico-sdk/src/common/pico_binary_info/include/pico/binary_info.h \
+ /home/sreer/pico/pico-sdk/src/common/pico_binary_info/include/pico/binary_info/defs.h \
+ /home/sreer/pico/pico-sdk/src/common/pico_binary_info/include/pico/binary_info/structure.h \
+ /home/sreer/pico/pico-sdk/src/common/pico_binary_info/include/pico/binary_info/code.h \
+ /home/sreer/pico/pico-sdk/src/rp2_common/hardware_i2c/include/hardware/i2c.h \
+ /home/sreer/pico/pico-sdk/src/rp2040/hardware_structs/include/hardware/structs/i2c.h \
+ /home/sreer/pico/pico-sdk/src/rp2040/hardware_regs/include/hardware/regs/i2c.h

@@ -5,10 +5,13 @@
 #include "hardware/i2c.h"
 
 class accel_i2c {
-    float x, y, z;
+    public: 
+        int x, y, z;
 
-    void init(void);
-    void write_reg(uint8_t reg, uint8_t val);
-    uint16_t read_reg(uint8_t reg);
-    void update(void);
+    public: 
+        void init(void);
+        void write_reg(uint8_t reg, uint8_t val);
+        uint16_t read_reg(uint8_t reg);
+        uint8_t read_reg_single(uint8_t reg);
+        void update(void);
 };
