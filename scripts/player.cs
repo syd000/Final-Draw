@@ -8,7 +8,8 @@ public partial class Player : Node2D
 	[Export] public Cards next_card;
 	[Export] public Health health;
 	public int current_state; 
-	private bool defending = false;
+	public bool defending = false;
+
 
 	// player technically constructor 
 	public override void _Ready()
@@ -31,10 +32,6 @@ public partial class Player : Node2D
 	{
 
 		target.Damage(points); //placeholder, replace with card types and values
-	}
-	public void defend()
-	{
-		defending = true;
 	}
 	public void heal(Health target, float points)
 	{
