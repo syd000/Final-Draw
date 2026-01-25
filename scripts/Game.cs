@@ -240,7 +240,6 @@ public partial class Game : Node
 		gameEnded = true;
 
 		// Stop timers
-		enemyTimer.Stop();
 		healTimer.Stop();
 		defenseTimer.Stop();
 

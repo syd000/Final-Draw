@@ -591,8 +591,10 @@ autoplay = "float"
 
 [node name="card_deck" parent="." instance=ExtResource("12_dinhu")]
 position = Vector2(317, 382)
+script = null
 
 [node name="temp" parent="card_deck" instance=ExtResource("12_dinhu")]
+script = null
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="card_deck/temp"]
 root_node = NodePath("../..")
