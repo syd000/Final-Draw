@@ -3,3 +3,14 @@ Control
 Node
 TileMapLayer
 Node2D
+RichTextLabel
+ColorRect
+Node2D
+AudioStreamPlayer2D
+Sprite2D
+AnimationPlayer
+Button
+Control
+CanvasLayer
+TileMapLayer
+Node

@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0esawcfu2nxj"]
+
+[ext_resource type="Texture2D" uid="uid://brb3wootywlgs" path="res://assets/sprites/background.png" id="1_6e1uj"]
+[ext_resource type="FontFile" uid="uid://4b2rnigrme7v" path="res://assets/fonts/PixelOperator8.ttf" id="2_jc7ji"]
+
+[node name="End" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(340, 249)
+scale = Vector2(1.1982226, 1.1982226)
+texture = ExtResource("1_6e1uj")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 41.703167
+offset_bottom = 28.963287
+scale = Vector2(12.457366, 12.457366)
+color = Color(0, 0, 0, 0.44313726)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+offset_left = 2.0
+offset_top = 41.0
+offset_right = 641.0
+offset_bottom = 259.0
+theme_override_fonts/normal_font = ExtResource("2_jc7ji")
+theme_override_font_sizes/normal_font_size = 64
+theme_override_font_sizes/bold_font_size = 20
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="."]
+offset_left = 177.0
+offset_top = 291.0
+offset_right = 443.0
+offset_bottom = 315.0
+theme_override_fonts/font = ExtResource("2_jc7ji")
+text = "BACK TO TITLE SCREEN"
