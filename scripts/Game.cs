@@ -19,8 +19,9 @@ public partial class Game : Node
 	private Timer enemyHealTimer;
 	private Timer enemyDefenseTimer;
 	public Cards playerCards;
+	public Cards playerNextCards;
 	public Cards enemyCards;
-	private int playerID, enemyID;
+	public int playerID, enemyID, playerNextID;
 	private Random rnd;
 	
 	public EndScreen endScreen;
@@ -54,11 +55,14 @@ public partial class Game : Node
 		healTimer = new Timer();
 		healTimer.OneShot = true;
 		defenseTimer = new Timer();
+		defenseTimer.OneShot = true;
 		defenseTimer.WaitTime = 2; ///defense lock
 		enemyHealTimer = new Timer();
 		enemyHealTimer.OneShot = true;
 		enemyDefenseTimer = new Timer();
 		enemyDefenseTimer.WaitTime = 2; ///defense lock
+		enemyDefenseTimer.OneShot = true;
+
 		
 		cardAnim = GetNode<AnimationPlayer>("Card/AnimationPlayer");
 		deckAnim = GetNode<AnimationPlayer>("card_deck/AnimationPlayer");
@@ -73,6 +77,7 @@ public partial class Game : Node
 		AddChild(enemyDefenseTimer);
 
 		playerCards = GetNode<Cards>("Card");
+		playerNextCards = GetNode<Cards>("card_deck");
 		//enemy cards
 		enemyCards = GetNode<Cards>("CardEnemy");
 
@@ -80,7 +85,7 @@ public partial class Game : Node
 		enemyHealth.HealthChanged += enemyHealthUI.UpdateHealth;
 
 		 
-		enemyAI.Attack += doAttack;
+		enemyAI.Attack += doAttackEnemy;
 		enemyAI.Heal += doHealTimer;
 		enemyAI.Defend += doDefenseTimer;
 		enemyHealTimer.Timeout += doHealEnemy;
@@ -93,24 +98,44 @@ public partial class Game : Node
 		enemyHealthUI.UpdateHealth(enemyHealth.currentHealth, enemyHealth.maxHealth);
 		
 		playerID = rnd.Next(0,4);
+		playerNextID = rnd.Next(0,4);
 		enemyID = rnd.Next(0,4);
-		playerCards.update_card(playerID);	
+
+		playerCards.update_card(playerID);
+		playerNextCards.update_card(playerNextID);	
 		enemyCards.update_card(enemyID);
 
 	}
 
 
+private void advanceCards(Cards card)
+{
+    if(card.Name == "Card")
+    {
+		int oldDeckCard = playerNextID;
+        playerNextID = rnd.Next(0, 4);
+        playerNextCards.update_card(playerNextID);
+        GD.Print("Deck card updated to ID: ", playerNextID);
+		playerID = oldDeckCard;
+        playerCards.update_card(playerID);
+        GD.Print("Hand card updated to ID: ", playerID);
+    }
+    else
+    {
+        enemyID = rnd.Next(0, 4);
+        enemyCards.update_card(enemyID);
+    }
+}
 	public override void _Input(InputEvent e)
 	{
 		if (gameEnded)
 		{return;}
 		CheckGameEnd();
 
-		playerID = rnd.Next(0,4);
 
 		if (player.defending)
 		{
-
+			return;
 		} else if (e.IsActionPressed("heal"))
 		{
 			startHeal(healTimer, playerCards);
@@ -121,6 +146,7 @@ public partial class Game : Node
 		{
 			Attack(player,enemyHealth,playerCards,playerID);
 			hitRed(); //animation
+			
 
 		} else if (e.IsActionPressed("defend"))
 		{
@@ -143,14 +169,13 @@ public partial class Game : Node
 		if (!healTimer.IsStopped())
 		{
 			healTimer.Stop();
-			GD.Print("stopped healing timer");
 		}
 	}
-	private void doAttack()
+	private void doAttackEnemy()
 	{
 
 		Attack(enemy,playerHealth,enemyCards,enemyID);
-		enemyID = rnd.Next(0,4);
+		
 	
 	}
 	private void doHealEnemy()
@@ -170,6 +195,7 @@ public partial class Game : Node
 	private void doDefensePlayer()
 	{
 		Defense(player,enemy,playerCards,playerID);
+
 	}
 	private void doHealTimer()
 	{
@@ -185,26 +211,27 @@ public partial class Game : Node
 	private void Attack(Player thrower, Health reciever, Cards cards, int id)
 	{
 		thrower.attack(reciever, cards.attack);
-		cards.update_card(id);
+		
 		GD.Print(thrower.Name,": ATTACKS");
 	}
 	private void Heal(Player thrower, Health reciever, Cards cards, int id)
 	{
 		thrower.heal(reciever,1);
-		cards.update_card(id);
+		advanceCards(cards);
 		GD.Print(thrower.Name,": HEALS");
 	}
 	private void Defense(Player thrower, Player reciever, Cards cards, int id)
 	{
 		thrower.defending = false;
 		reciever.debuff= 1.0f;
-		cards.update_card(id);
+
+		advanceCards(cards);
 		GD.Print(thrower.Name,": DEFENDS");
 	} 
 	
 	public async void hitRed()
 	{
-		// enemy turns red when player infliccts damage
+		// enemy turns red when player inflicts damage
 		cardAnim.Play("attack");
 		await ToSignal(cardAnim, AnimationPlayer.SignalName.AnimationFinished);
 		cardAnim.Play("card_to_be_used");
@@ -216,6 +243,7 @@ public partial class Game : Node
 		
 		enemySprite.Modulate = hitColor;
 		await ToSignal(GetTree().CreateTimer(0.15f), "timeout");
+		advanceCards(playerCards);
 		enemySprite.Modulate = normalColor;
 		cardAnim.Play("float");
 	}
