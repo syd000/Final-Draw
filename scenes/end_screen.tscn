@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://ctudrdiatv1x4" path="res://scripts/EndScreen.cs" id="1_jc7ji"]
 [ext_resource type="FontFile" uid="uid://4b2rnigrme7v" path="res://assets/fonts/PixelOperator8.ttf" id="2_jc7ji"]
 
-[node name="End" type="CanvasLayer"]
+[node name="End" type="CanvasLayer" node_paths=PackedStringArray("titleLabel")]
 script = ExtResource("1_jc7ji")
+titleLabel = NodePath("Label")
 
 [node name="Background" type="Sprite2D" parent="."]
 position = Vector2(340, 249)

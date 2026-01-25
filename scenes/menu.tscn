@@ -1,7 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://cxsala4xpsv37"]
+[gd_scene load_steps=7 format=3 uid="uid://cxsala4xpsv37"]
 
 [ext_resource type="Script" uid="uid://b4khlsgthnf3n" path="res://scripts/Menu.cs" id="1_vjb58"]
 [ext_resource type="FontFile" uid="uid://4b2rnigrme7v" path="res://assets/fonts/PixelOperator8.ttf" id="2_con2f"]
+[ext_resource type="Texture2D" uid="uid://dp4t8ihcq8jso" path="res://assets/sprites/table.png" id="3_g3eks"]
+[ext_resource type="Texture2D" uid="uid://8yjhaupb1qvb" path="res://assets/sprites/big_cards/attack_card_sprite.png" id="4_v86rl"]
+[ext_resource type="Texture2D" uid="uid://c85b5g8foduvu" path="res://assets/sprites/big_cards/defense_card_sprite.png" id="5_13sgg"]
+[ext_resource type="Texture2D" uid="uid://d10mho3u8xvf4" path="res://assets/sprites/big_cards/health_card_sprite.png" id="6_i6lef"]
 
 [node name="Menu" type="CanvasLayer"]
 script = ExtResource("1_vjb58")
@@ -16,7 +20,6 @@ theme_override_fonts/font = ExtResource("2_con2f")
 text = "<3"
 
 [node name="pause_menu" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -142,6 +145,26 @@ offset_bottom = 8.0
 scale = Vector2(0.26793844, 0.26793844)
 theme_override_fonts/font = ExtResource("2_con2f")
 text = "<"
+
+[node name="Table" type="Sprite2D" parent="pause_menu/ControlsBox"]
+position = Vector2(44.366535, 29.524937)
+scale = Vector2(0.025460605, 0.03074605)
+texture = ExtResource("3_g3eks")
+
+[node name="AttackCardSprite" type="Sprite2D" parent="pause_menu/ControlsBox"]
+position = Vector2(39.19449, 26.931177)
+scale = Vector2(0.018700168, 0.022582194)
+texture = ExtResource("4_v86rl")
+
+[node name="DefenseCardSprite" type="Sprite2D" parent="pause_menu/ControlsBox"]
+position = Vector2(39.09134, 31.504396)
+scale = Vector2(0.018700168, 0.022582194)
+texture = ExtResource("5_13sgg")
+
+[node name="HealthCardSprite" type="Sprite2D" parent="pause_menu/ControlsBox"]
+position = Vector2(39.19448, 36.839825)
+scale = Vector2(0.018700168, 0.022582194)
+texture = ExtResource("6_i6lef")
 
 [connection signal="pressed" from="PauseButton" to="." method="OnPausePressed"]
 [connection signal="pressed" from="pause_menu/menu_panel/Resume" to="." method="OnResumePressed"]

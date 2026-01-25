@@ -23,6 +23,9 @@ public partial class Game : Node
 	private int playerID, enemyID;
 	private Random rnd;
 	
+	public EndScreen endScreen;
+	private bool gameEnded = false;
+	
 	// enemy turns red when player infliccts damage
 	public Sprite2D enemySprite;
 	private Color normalColor = Colors.White;
@@ -61,6 +64,9 @@ public partial class Game : Node
 		deckAnim = GetNode<AnimationPlayer>("card_deck/AnimationPlayer");
 		tempAnim = GetNode<AnimationPlayer>("card_deck/temp/AnimationPlayer2");
 		
+		endScreen = GetNode<EndScreen>("EndScreen");
+		endScreen.Visible = false;
+
 		AddChild(healTimer);
 		AddChild(defenseTimer);
 		AddChild(enemyHealTimer);
@@ -96,6 +102,10 @@ public partial class Game : Node
 
     public override void _Input(InputEvent e)
 	{
+		if (gameEnded)
+		{return;}
+		CheckGameEnd();
+
 		playerID = rnd.Next(0,4);
 
 		if (player.defending)
@@ -211,4 +221,38 @@ public partial class Game : Node
 		enemySprite.Modulate = normalColor;
 		cardAnim.Play("float");
 	}
+	private void CheckGameEnd()
+	{
+		if (gameEnded)
+			return;
+
+		if (playerHealth.currentHealth <= 0)
+		{
+			EndGame(false); // player lost
+		}
+		else if (enemyHealth.currentHealth <= 0)
+		{
+			EndGame(true); // player won
+		}
+	}
+	private void EndGame(bool playerWon)
+	{
+		gameEnded = true;
+
+		// Stop timers
+		enemyTimer.Stop();
+		healTimer.Stop();
+		defenseTimer.Stop();
+
+		// Disable input
+		SetProcessInput(false);
+
+		// Show end screen
+		endScreen.ShowEndScreen(playerWon);
+		
+		var backButton = endScreen.GetNodeOrNull<Button>("Back");
+		backButton?.GrabFocus();
+	}
+
+
 }
