@@ -29,23 +29,23 @@ scale = Vector2(0.05, 0.05)
 
 [node name="TextureRect1" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("1_2fwl4")
+texture = ExtResource("1_fyqef")
 
 [node name="TextureRect2" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("1_2fwl4")
+texture = ExtResource("1_fyqef")
 
 [node name="TextureRect3" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("1_2fwl4")
+texture = ExtResource("1_fyqef")
 
 [node name="TextureRect4" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("1_2fwl4")
+texture = ExtResource("1_fyqef")
 
 [node name="TextureRect5" type="TextureRect" parent="PlayerUI/healthbar/HBoxContainer"]
 layout_mode = 2
-texture = ExtResource("1_2fwl4")
+texture = ExtResource("1_fyqef")
 
 [node name="EnemyUI" type="Control" parent="."]
 layout_mode = 3

@@ -12,5 +12,3 @@ AnimationPlayer
 Button
 Control
 CanvasLayer
-TileMapLayer
-Node
