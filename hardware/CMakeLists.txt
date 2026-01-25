@@ -18,8 +18,8 @@ target_include_directories(hardware PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}
 )
 
-target_link_libraries(
-    pico_stdlib
+target_link_libraries( hardware
+    pico_stdlib_headers
     hardware_i2c
 )
 
