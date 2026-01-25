@@ -549,10 +549,6 @@ position = Vector2(325, 219)
 scale = Vector2(0.52035, 0.52035)
 texture = ExtResource("6_gee14")
 
-[node name="card" parent="Enemy" instance=ExtResource("12_dinhu")]
-position = Vector2(325, 219)
-scale = Vector2(0.52, 0.52)
-
 [node name="Player" parent="." instance=ExtResource("4_iywne")]
 
 [node name="Sprite2D2" type="Sprite2D" parent="Player"]
@@ -580,9 +576,8 @@ libraries = {
 }
 autoplay = "float"
 
-[node name="card_deck" parent="." node_paths=PackedStringArray("sprite") instance=ExtResource("12_dinhu")]
+[node name="card_deck" parent="." instance=ExtResource("12_dinhu")]
 position = Vector2(317, 382)
-sprite = NodePath("")
 
 [node name="temp" parent="card_deck" instance=ExtResource("12_dinhu")]
 
@@ -599,5 +594,6 @@ libraries = {
 }
 autoplay = "flip"
 
-[node name="Timer" type="Timer" parent="."]
-autostart = true
+[node name="CardEnemy" parent="." instance=ExtResource("12_dinhu")]
+position = Vector2(325, 219)
+scale = Vector2(0.52, 0.52)

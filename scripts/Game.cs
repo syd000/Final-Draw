@@ -9,14 +9,18 @@ public partial class Game : Node
 	public Health enemyHealth;
 	public CanvasLayer UI;
 	public Player player;
-	public Enemy enemy;
+	public Player enemy;
+	public EnemyAI enemyAI;
 	public HealthUI playerHealthUI;
 	public HealthUI enemyHealthUI;
-	private Timer enemyTimer;
+	
 	private Timer healTimer;
 	private Timer defenseTimer;
+	private Timer enemyHealTimer;
+	private Timer enemyDefenseTimer;
 	public Cards playerCards;
-	private int id;
+	public Cards enemyCards;
+	private int playerID, enemyID;
 	private Random rnd;
 	
 	// enemy turns red when player infliccts damage
@@ -34,7 +38,9 @@ public partial class Game : Node
 	{
 		rnd = new Random(); // random number for cards
 		player = GetNode<Player>("Player");
-		enemy = GetNode<Enemy>("Enemy");
+		enemy = GetNode<Player>("Enemy");
+		enemyAI = enemy.GetNode<EnemyAI>("EnemyAI");
+
 		playerHealth = player.GetNode<Health>("Health");
 		enemyHealth = enemy.GetNode<Health>("Health");
 		UI = GetNode<CanvasLayer>("ui_healthbar");
@@ -42,11 +48,14 @@ public partial class Game : Node
 		enemyHealthUI = UI.GetNode<HealthUI>("EnemyUI/healthbar");
 		enemySprite = GetNode<Sprite2D>("Enemy/EnemySprite");
 
-		enemyTimer = GetNode<Timer>("Timer");
 		healTimer = new Timer();
 		healTimer.OneShot = true;
 		defenseTimer = new Timer();
 		defenseTimer.WaitTime = 2; ///defense lock
+		enemyHealTimer = new Timer();
+		enemyHealTimer.OneShot = true;
+		enemyDefenseTimer = new Timer();
+		enemyDefenseTimer.WaitTime = 2; ///defense lock
 		
 		cardAnim = GetNode<AnimationPlayer>("Card/AnimationPlayer");
 		deckAnim = GetNode<AnimationPlayer>("card_deck/AnimationPlayer");
@@ -54,58 +63,70 @@ public partial class Game : Node
 		
 		AddChild(healTimer);
 		AddChild(defenseTimer);
+		AddChild(enemyHealTimer);
+		AddChild(enemyDefenseTimer);
 
 		playerCards = GetNode<Cards>("Card");
+		//enemy cards
+		enemyCards = GetNode<Cards>("CardEnemy");
 
 		playerHealth.HealthChanged += playerHealthUI.UpdateHealth;
 		enemyHealth.HealthChanged += enemyHealthUI.UpdateHealth;
 
-		enemyTimer.Timeout += timerAttack;	
-		healTimer.Timeout += timerHeal;
-		defenseTimer.Timeout += timerDefense;
+		 
+		enemyAI.Attack += doAttack;
+		enemyAI.Heal += doHealTimer;
+		enemyAI.Defend += doDefenseTimer;
+		enemyHealTimer.Timeout += doHealEnemy;
+		enemyDefenseTimer.Timeout += doDefenseEnemy;
+
+		healTimer.Timeout += doHealPlayer;
+		defenseTimer.Timeout += doDefensePlayer;
 
 		playerHealthUI.UpdateHealth(playerHealth.currentHealth, playerHealth.maxHealth);
 		enemyHealthUI.UpdateHealth(enemyHealth.currentHealth, enemyHealth.maxHealth);
 		
-		id = rnd.Next(0,3);
-		playerCards.update_card(id);	
+		playerID = rnd.Next(0,4);
+		enemyID = rnd.Next(0,4);
+		playerCards.update_card(playerID);	
+		enemyCards.update_card(enemyID);
 
 	}
-	public override void _Input(InputEvent e)
+
+
+    public override void _Input(InputEvent e)
 	{
-		id = rnd.Next(0,4);
+		playerID = rnd.Next(0,4);
 		if (player.defending)
 		{
+
 		} else if (e.IsActionPressed("heal"))
 		{
-			startHeal();
+			startHeal(healTimer, playerCards);
 		} else if (e.IsActionReleased("heal"))
 		{
 			stopHeal();
 		} else if (e.IsActionPressed("attack"))
 		{
-			player.attack(enemyHealth, playerCards.attack);
-			
-			hitRed();
-			
-			playerCards.update_card(id);
-			GD.Print("attacked ",playerCards.id);
+			Attack(player,enemyHealth,playerCards,playerID);
+			hitRed(); //animation
+
 		} else if (e.IsActionPressed("defend"))
 		{
 			defenseTimer.Start();
 			player.defending = true; // fix defend
 			enemy.debuff = playerCards.defense;
-			GD.Print("defend",playerCards.id);
 		}
+		GD.Print("PLAYER HEALTH :", playerHealth.currentHealth);
+		GD.Print("ENEMY HEALTH :", enemyHealth.currentHealth);
 
 	}
-	public void startHeal()
+	public void startHeal(Timer timer, Cards cards)
 	{
-		if (healTimer.IsStopped())
+		if (timer.IsStopped())
 		{
-			healTimer.WaitTime = playerCards.time_to_heal;
-			healTimer.Start();
-			GD.Print("started healing timer");
+			timer.WaitTime = cards.time_to_heal;
+			timer.Start();
 		}
 	}
 	public void stopHeal()
@@ -116,24 +137,60 @@ public partial class Game : Node
 			GD.Print("stopped healing timer");
 		}
 	}
-	private void timerAttack()
+	private void doAttack()
 	{
-		enemy.attack(playerHealth,1);
-		enemyTimer.Start();
-		GD.Print("Player Health: ",playerHealth.currentHealth);
-		GD.Print("Enemy Health: ", enemyHealth.currentHealth);	
+
+		Attack(enemy,playerHealth,enemyCards,enemyID);
+		enemyID = rnd.Next(0,4);
+	
 	}
-	private void timerHeal()
+	private void doHealEnemy()
 	{
-		player.heal(playerHealth,playerCards.time_to_heal);
-		playerCards.update_card(id);
-		GD.Print("healed",playerCards.id);
+		Heal(enemy,enemyHealth,enemyCards,enemyID);
+		enemyID = rnd.Next(0,4);
 	}
-	private void timerDefense()
+	private void doDefenseEnemy()
 	{
-		player.defending = false;
-		enemy.debuff= 1.0f;
-		playerCards.update_card(id);
+		Defense(enemy,player,enemyCards,enemyID);
+		enemyID = rnd.Next(0,4);
+	}
+	private void doHealPlayer()
+	{
+		Heal(player,playerHealth,playerCards,playerID);
+	}
+	private void doDefensePlayer()
+	{
+		Defense(player,enemy,playerCards,playerID);
+	}
+	private void doHealTimer()
+	{
+		startHeal(enemyHealTimer,enemyCards);
+	}
+	private void doDefenseTimer()
+	{
+		enemyDefenseTimer.Start();
+		enemy.defending = true; // fix defend
+		player.debuff = enemyCards.defense;
+	}
+
+	private void Attack(Player thrower, Health reciever, Cards cards, int id)
+	{
+		thrower.attack(reciever, cards.attack);
+		cards.update_card(id);
+		GD.Print(thrower.Name,": ATTACKS");
+	}
+	private void Heal(Player thrower, Health reciever, Cards cards, int id)
+	{
+		thrower.heal(reciever,1);
+		cards.update_card(id);
+		GD.Print(thrower.Name,": HEALS");
+	}
+	private void Defense(Player thrower, Player reciever, Cards cards, int id)
+	{
+		thrower.defending = false;
+		reciever.debuff= 1.0f;
+		cards.update_card(id);
+		GD.Print(thrower.Name,": DEFENDS");
 	} 
 	
 	public async void hitRed()

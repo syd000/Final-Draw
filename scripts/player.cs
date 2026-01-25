@@ -7,31 +7,21 @@ public partial class Player : Node2D
 {
 	[Export] public Cards current_card;
 	[Export] public Cards next_card;
-	public Health health;
 	public int current_state; 
 	public bool defending = false;
+	public float debuff;
 	
 
 	// player technically constructor 
 	public override void _Ready()
 	{
+		debuff = 1.0f;
 		current_state = 0; 
 	}
 
-	// update current card with the next card if the current card is used
-	public void Update_Current_Card(Cards next_card)
-	{
-		current_card = next_card; 
-	}
-
-	// update the current health of the player if hit
-	public void Update_Health()
-	{	
-		// call heal and damage from health class
-	}
 	public void attack(Health target, float points)
 	{
-		target.Damage(points); //placeholder, replace with card types and values
+		target.Damage(points*debuff); //placeholder, replace with card types and values
 	}
 	public void heal(Health target, float points)
 	{

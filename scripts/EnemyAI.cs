@@ -1,11 +1,8 @@
 using Godot;
 using System;
 
-public partial class Enemy : Node2D
+public partial class EnemyAI : Node
 {
-	// [Export] public Card current_card;
-	// [Export] public Card player_card;
-	public Health health;
     [Export] public float minWait = 1f;
     [Export] public float maxWait = 3f;
 
@@ -26,7 +23,7 @@ public partial class Enemy : Node2D
         stateTimer.WaitTime = randomizeWait();
         stateTimer.OneShot = true;
         stateTimer.Timeout += OnStateTimeout;
-		health = GetNode<Health>("Health");
+        stateTimer.Start();
 	}
 
     private void OnStateTimeout()
@@ -82,15 +79,7 @@ public partial class Enemy : Node2D
 
         }
     }
-    //will remove / refactor to not have repeats
-	public void attack(Health target, float points)
-	{
-		target.Damage(points*debuff); //placeholder, replace with card types and values
-	}
-	public void heal(Health target, float points)
-	{
-		target.Heal(points);
-	}
+
     private float randomizeWait()
     {
         return (float)(rnd.NextDouble()*(maxWait - minWait)+minWait);
