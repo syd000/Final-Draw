@@ -32,13 +32,13 @@ We wanted to integrate the hardware because three of us have embedded experience
       - `cmake --build build`
    4) Hold down Bootsel and plug Pico into device to enter Boot Drive
    5) Drag the .uf2 file from WSL to Pico Boot Drive to flash
-+ STEP 2: Run udp.py in Windows
++ STEP 2: Run game in Godot
++ STEP 3: Run udp.py in Windows
    1) Use Python command below to run udp.py
       - `py -3.xx udp.py`
         - Note: `xx` refers to the version of python you have installed, so if you have python 3.14, `xx = 14`
    2) Use command above to run the udp.py
       - Change interpreter based on installed interpreter in PATH
-+ STEP 3: Run game in Godot
 
 ## Game Mechanics
 
@@ -53,3 +53,16 @@ These mechanics are also linked to the special cards in the game whose attribute
 |Green Card - Health Card|Restore Health|Bad at defending while mediocre at attack|½ Hearts|½ of incoming damage|Wait 2 seconds per heart|
 
 In normal mode all of the stats are normalized to an average of each of the conditions. For example, the attack damage averages out to roughly 1.5 but we rounded it to 1 to keep the spirit of discrete health! The opponent will also have the same cards available to use and the player will be able to see the one that will be used by the opponent each time before they use it. Therefore, a lot of the game's strategy relies on timing and ability to read the opponent's move.
+
+---
+
+## Quick Links
+
+If you would like to see our development process:
+- GDD
+- Video Demo
+
+Please look at the links below!
+
+- [Group Process Document](https://docs.google.com/document/d/1LP4-fN-NJs9gNnOSszNN9uSB3pBVANVCd8lqh26bKgQ/edit?usp=sharing)
+- [Video Link](tbd)
