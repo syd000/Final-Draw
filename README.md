@@ -7,7 +7,7 @@ Imagine that you're the owner of a MAJORLY POPULAR Casino.
 
 You're so rich that everyone wants to steal from you. 
 
-TODAY is your lucky day! You just managed to catch a cheater try to embezzele YOUR Casino out of **10 million dollars**. 
+TODAY is your lucky day! You just managed to catch a cheater try to embezzle YOUR Casino out of **10 million dollars**. 
 
 Now they have to play you in a game of life or death. 
 
@@ -74,5 +74,5 @@ If you would like to see our development process:
 Please look at the links below!
 
 - [Group Process Document](https://docs.google.com/document/d/1LP4-fN-NJs9gNnOSszNN9uSB3pBVANVCd8lqh26bKgQ/edit?usp=sharing)
-- [Video Link](tbd)
-- [Devpost]()
+- [Video Link](https://youtu.be/um2wbnq-ynEtbd)
+- [Devpost](https://devpost.com/software/the-final-draw)
