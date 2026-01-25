@@ -1,5 +1,7 @@
 
 #include <stdio.h>
+#include <stdint.h>
+#include <cstdlib>
 #include "pico/stdlib.h"
 #include "accel_i2c.h"
 
@@ -19,17 +21,25 @@ int main(void){
 
     for(;;)
     {
-        // accelerometer.update();
-        // int accel_x_data = (int)accelerometer.x;
-        // uint8_t data;
-        // for(int i = 0; i < 64; i++){
-        //     data = accelerometer.read_reg_single(i);
-        //     printf("Reg 0x%02X = 0x%02X\n", i, data);
-        //     sleep_ms(10);
-        // }
+        accelerometer.update();
+        // get the x and z data
+        int accel_x_data = (int)accelerometer.x;
 
-        uint8_t who = accelerometer.read_reg_single(0x0F);
-        printf("Who = 0x%02X\n", who);
+        int accel_z_data = (int)accelerometer.z;
+        
+        if(abs(accel_x_data) >= 40000){
+            printf("Key=Attack_Motion");
+        }
+        else if(accel_z_data - 16000 >= 10000){
+            printf("Key=Defense_Motion");
+        }
+        else if(accel_z_data - 16000 < 1000 && abs(accel_x_data) < 1000)
+        {
+            printf("Key=Heal_Motion");
+        }
+        else{
+            printf("Key=Normal_Motion");
+        }
 
         sleep_ms(500);
     }

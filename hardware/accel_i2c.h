@@ -6,7 +6,7 @@
 
 class accel_i2c {
     public: 
-        int x, y, z;
+        float x, y, z;
 
     public: 
         void init(void);

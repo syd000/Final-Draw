@@ -64,20 +64,14 @@ uint8_t accel_i2c::read_reg_single(uint8_t reg){
     int w = i2c_write_blocking(I2C_PORT, ACCEL_ADDR, &reg, 1, true);
     int r = i2c_read_blocking (I2C_PORT, ACCEL_ADDR, &val, 1, false);
 
-    printf("reg=0x%02X w=%d r=%d val=0x%02X\n", reg, w, r, val);
+    // printf("reg=0x%02X w=%d r=%d val=0x%02X\n", reg, w, r, val);
     return val;
 }
 
 void accel_i2c::update(void)
 {
-    int16_t raw_x = read_reg(X_ACCEL);
-    int16_t raw_y = read_reg(Y_ACCEL);
-    int16_t raw_z = read_reg(Z_ACCEL);
-
-    int scale = 1;
-
-    x = (int)(raw_x / scale);
-    y = (int)(raw_y / scale);
-    z = (int)(raw_z / scale);
+    x = read_reg(X_ACCEL);
+    y = read_reg(Y_ACCEL);
+    z = read_reg(Z_ACCEL);
 }
 

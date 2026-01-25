@@ -10,18 +10,21 @@ CMakeFiles/hardware.dir/main.cpp.o: \
  /usr/include/newlib/sys/reent.h /usr/include/newlib/_ansi.h \
  /usr/include/newlib/sys/_types.h /usr/include/newlib/machine/_types.h \
  /usr/include/newlib/sys/lock.h /usr/include/newlib/sys/stdio.h \
+ /usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h \
+ /usr/include/newlib/c++/13.2.1/cstdlib \
+ /usr/include/newlib/c++/13.2.1/arm-none-eabi/thumb/v6-m/nofp/bits/c++config.h \
+ /usr/include/newlib/c++/13.2.1/arm-none-eabi/thumb/v6-m/nofp/bits/os_defines.h \
+ /usr/include/newlib/c++/13.2.1/arm-none-eabi/thumb/v6-m/nofp/bits/cpu_defines.h \
+ /usr/include/newlib/c++/13.2.1/pstl/pstl_config.h \
+ /usr/include/newlib/c++/13.2.1/stdlib.h /usr/include/newlib/stdlib.h \
+ /usr/include/newlib/machine/stdlib.h /usr/include/newlib/alloca.h \
+ /usr/include/newlib/c++/13.2.1/bits/std_abs.h \
  /home/sreer/pico/pico-sdk/src/common/pico_stdlib_headers/include/pico/stdlib.h \
  /home/sreer/pico/pico-sdk/src/common/pico_base_headers/include/pico.h \
  /home/sreer/pico/pico-sdk/src/common/pico_base_headers/include/pico/types.h \
  /home/sreer/pico/pico-sdk/src/common/pico_base_headers/include/pico/assert.h \
  /usr/lib/gcc/arm-none-eabi/13.2.1/include/stdbool.h \
- /usr/include/newlib/c++/13.2.1/cassert \
- /usr/include/newlib/c++/13.2.1/arm-none-eabi/thumb/v6-m/nofp/bits/c++config.h \
- /usr/include/newlib/c++/13.2.1/arm-none-eabi/thumb/v6-m/nofp/bits/os_defines.h \
- /usr/include/newlib/c++/13.2.1/arm-none-eabi/thumb/v6-m/nofp/bits/cpu_defines.h \
- /usr/include/newlib/c++/13.2.1/pstl/pstl_config.h \
- /usr/include/newlib/assert.h \
- /usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h \
+ /usr/include/newlib/c++/13.2.1/cassert /usr/include/newlib/assert.h \
  /home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/generated/pico_base/pico/version.h \
  /home/sreer/pico/pico-sdk/src/common/pico_base_headers/include/pico/config.h \
  /home/sreer/Swamphacks/swamphacks_qwerty/hardware/build/generated/pico_base/pico/config_autogen.h \
