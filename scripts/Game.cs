@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Net;
 public partial class Game : Node
 {
 	public Health playerHealth;
@@ -10,7 +11,9 @@ public partial class Game : Node
 	public Enemy enemy;
 	public HealthUI playerHealthUI;
 	public HealthUI enemyHealthUI;
-	public Timer enemyTimer;
+	private Timer enemyTimer;
+	private Timer healTimer;
+	private Timer defenseTimer;
 	public Cards playerCards;
 	private int id;
 	private Random rnd;
@@ -27,6 +30,13 @@ public partial class Game : Node
 		enemyHealthUI = UI.GetNode<HealthUI>("EnemyUI/healthbar");
 
 		enemyTimer = GetNode<Timer>("Timer");
+		healTimer = new Timer();
+		healTimer.OneShot = true;
+		defenseTimer = new Timer();
+		defenseTimer.WaitTime = 2; ///defense lock
+		
+		AddChild(healTimer);
+		AddChild(defenseTimer);
 
 		playerCards = GetNode<Cards>("Card");
 
@@ -34,32 +44,72 @@ public partial class Game : Node
     	enemyHealth.HealthChanged += enemyHealthUI.UpdateHealth;
 
 		enemyTimer.Timeout += timerAttack;	
+		healTimer.Timeout += timerHeal;
+		defenseTimer.Timeout += timerDefense;
 
 		playerHealthUI.UpdateHealth(playerHealth.currentHealth, playerHealth.maxHealth);
 		enemyHealthUI.UpdateHealth(enemyHealth.currentHealth, enemyHealth.maxHealth);	
+
 	}
-	public override void _Process(double delta)
+    public override void _Input(InputEvent e)
     {
 		id = rnd.Next(0,4);
-		if (Input.IsActionJustPressed("attack"))
+		if (player.defending)
 		{
-			player.attack(enemyHealth, 1);
+		} else if (e.IsActionPressed("heal"))
+		{
+			startHeal();
+		} else if (e.IsActionReleased("heal"))
+		{
+			stopHeal();
+		} else if (e.IsActionPressed("attack"))
+		{
+			player.attack(enemyHealth, playerCards.attack);
 			playerCards.update_card(id);
-			GD.Print("attacked");
-		} else if (Input.IsActionJustPressed("defend"))
+			GD.Print("attacked",playerCards.id);
+		} else if (e.IsActionPressed("defend"))
 		{
-			player.defend();
-			GD.Print("defend");
-		} else if (Input.IsActionJustPressed("heal"))
-		{
-			player.heal(playerHealth,1);
-			GD.Print("heal");
+			defenseTimer.Start();
+			player.defending = true; // fix defend
+			enemy.debuff = playerCards.defense;
+			GD.Print("defend",playerCards.id);
 		}
 
     }
-	public void timerAttack()
+	public void startHeal()
+	{
+		if (healTimer.IsStopped())
+		{
+			healTimer.WaitTime = playerCards.time_to_heal;
+			healTimer.Start();
+			GD.Print("started healing timer");
+		}
+	}
+	public void stopHeal()
+	{
+		if (!healTimer.IsStopped())
+		{
+			healTimer.Stop();
+			GD.Print("stopped healing timer");
+		}
+	}
+	private void timerAttack()
 	{
 		enemy.attack(playerHealth,1);
 		enemyTimer.Start();
+		GD.Print("Player Health: ",playerHealth.currentHealth);
+		GD.Print("Enemy Health: ", enemyHealth.currentHealth);	
 	}
+	private void timerHeal()
+	{
+		player.heal(playerHealth,playerCards.time_to_heal);
+		playerCards.update_card(id);
+		GD.Print("healed",playerCards.id);
+	}
+	private void timerDefense()
+	{
+		player.defending = false;
+		enemy.debuff= 1.0f;
+		playerCards.update_card(id);
+	} 
 }
