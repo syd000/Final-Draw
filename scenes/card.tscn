@@ -1,10 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://btcy7xlse6mra"]
 
-[ext_resource type="Script" uid="uid://bwe5rrtrcsfq2" path="res://scripts/Cards.cs" id="1_d81rb"]
+[ext_resource type="Script" uid="uid://5yr7n4kaircn" path="res://scripts/Cards.cs" id="1_6u4wf"]
 [ext_resource type="Texture2D" uid="uid://8yjhaupb1qvb" path="res://assets/sprites/big_cards/attack_card_sprite.png" id="2_6u4wf"]
 
 [node name="card" type="Node2D"]
-script = ExtResource("1_d81rb")
+script = ExtResource("1_6u4wf")
 
 [node name="card_sprite" type="Sprite2D" parent="."]
 texture = ExtResource("2_6u4wf")

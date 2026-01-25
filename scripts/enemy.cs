@@ -3,8 +3,8 @@ using System;
 
 public partial class Enemy : Node2D
 {
-    [Export] public Card current_card;
-    [Export] public Card player_card;
+    // [Export] public Card current_card;
+    // [Export] public Card player_card;
     [Export] public Health health;
 
     public int max_health = 20;

@@ -18,7 +18,7 @@ public partial class Game : Node
 		enemy = GetNode<Enemy>("enemy");
 		playerHealth = player.GetNode<Health>("Health");
 		enemyHealth = enemy.GetNode<Health>("Health");
-		UI = GetNode<CanvasLayer>("CanvasLayer");
+		UI = GetNode<CanvasLayer>("ui_healthbar");
 		playerHealthUI = UI.GetNode<HealthUI>("PlayerUI/healthbar");
 		enemyHealthUI = UI.GetNode<HealthUI>("EnemyUI/healthbar");
 
