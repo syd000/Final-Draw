@@ -28,16 +28,16 @@ public partial class Player : Node2D
 		// call heal and damage from health class
 	}
 	public void attack(Health target, float points)
-    {
+	{
 
-        target.Damage(points); //placeholder, replace with card types and values
-    }
-    public void defend()
-    {
-        defending = true;
-    }
-    public void heal(Health target, float points)
-    {
-        target.Heal(points);
-    }
+		target.Damage(points); //placeholder, replace with card types and values
+	}
+	public void defend()
+	{
+		defending = true;
+	}
+	public void heal(Health target, float points)
+	{
+		target.Heal(points);
+	}
 }
