@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://d2daosnr1wkl4"]
+[gd_scene load_steps=29 format=3 uid="uid://d2daosnr1wkl4"]
 
 [ext_resource type="Script" uid="uid://dt535olxqb147" path="res://scripts/Game.cs" id="1_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://brb3wootywlgs" path="res://assets/sprites/background.png" id="1_yqjtg"]
@@ -6,11 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://dq1akt5oaw1fj" path="res://assets/sprites/enemy_sprite.png" id="2_p57ef"]
 [ext_resource type="AudioStream" uid="uid://8ste8b4v67je" path="res://assets/audio/background_track.mp3" id="3_vtaks"]
 [ext_resource type="PackedScene" uid="uid://dqc84rsctirno" path="res://scenes/player.tscn" id="4_iywne"]
-[ext_resource type="PackedScene" path="res://UI/ui_healthbar.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://cg1d4f5vax6sp" path="res://UI/ui_healthbar.tscn" id="5_iywne"]
 [ext_resource type="Texture2D" uid="uid://bsqcjcsyepjoj" path="res://assets/sprites/big_cards/back_card_sprite.png" id="6_gee14"]
-[ext_resource type="PackedScene" path="res://scenes/menu.tscn" id="7_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://cxsala4xpsv37" path="res://scenes/menu.tscn" id="7_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://c85b5g8foduvu" path="res://assets/sprites/big_cards/defense_card_sprite.png" id="9_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://by7je85nigyi1" path="res://scenes/enemy.tscn" id="10_dinhu"]
+[ext_resource type="Script" path="res://scripts/Enemy.cs" id="11_kvuet"]
 [ext_resource type="PackedScene" uid="uid://btcy7xlse6mra" path="res://scenes/card.tscn" id="12_dinhu"]
 
 [sub_resource type="Animation" id="Animation_dinhu"]
@@ -384,6 +385,7 @@ libraries = {
 autoplay = "flip"
 
 [node name="enemy" parent="." instance=ExtResource("10_dinhu")]
+script = ExtResource("11_kvuet")
 
 [node name="EnemySprite" type="Sprite2D" parent="enemy"]
 position = Vector2(323, 146)
