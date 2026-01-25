@@ -6,7 +6,7 @@ public partial class Player : Node2D
 {
 	[Export] public Cards current_card;
 	[Export] public Cards next_card;
-	[Export] public Health health;
+	public Health health;
 	public int current_state; 
 	public bool defending = false;
 
