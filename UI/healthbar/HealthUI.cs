@@ -23,9 +23,6 @@ public partial class HealthUI : Control
 	}
 	public void UpdateHealth(float current, float maxHealth) //need to change to handle halfs
 	{
-		if (current <= 0){
-			
-		}
 
 		for (int i = 0; i < segments.Length; i++)
 		{

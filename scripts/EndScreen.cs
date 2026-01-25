@@ -10,7 +10,7 @@ public partial class EndScreen : CanvasLayer
 
 	public void ShowEndScreen(bool playerWon)
 	{
-		titleLabel.Text = playerWon ? "YOU WIN!" : "YOU LOSE!";
+		titleLabel.Text = playerWon ? "YOU WIN!" : "GAME OVER!";
 		Visible = true;
 	}
 	private void OnBackPressed()
