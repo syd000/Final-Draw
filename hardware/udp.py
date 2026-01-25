@@ -4,8 +4,8 @@ import serial
 
 def main(): 
     # read the data from the serial terminal and read the second piece of data
-    if len(sys.argv < 2): 
-        print("Usage: python serial_to_udp.py (COMX) [baud]")
+    if len(sys.argv) < 2: 
+        print("Usage: python serial_to_udp.py COM5 [baud]")
         sys.exit(1)
     
     port = sys.argv[1]
