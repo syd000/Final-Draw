@@ -1,5 +1,19 @@
 # The Final Draw
 
+A Godot game made for Fall 2026 Swamphacks, a student-organized hackathon at University of Florida. This repository is an archived and reorganized copy of the original project.
+
+## My Contributions
+- Implemented core gameplay mechanics and game logic using Godot.
+- Integrated game assets into the engine and implemented them within the gameplay environment.
+
+## Credits
+Originally built as a group project by:
+- [Nico Nguyen (@noranguy)](https://github.com/noranguy)
+- [Sreeraaghav Raja (@SreeraaghavRaja-22)](https://github.com/SreeraaghavRaja-22)
+- [Brian Mo (@omnairb)](https://github.com/omnairb)
+- [Sydney Fung (@syd000)](https://github.com/syd000)
+- Originally hosted at [noranguy](https://github.com/noranguy/final_draw)
+
 ---
 
 ```md
